@@ -271,13 +271,17 @@ mark.draft, [data-draft] { background: transparent; color: inherit; }
 /* iyunim page heading: original dark teal */
 .iyunim-page h1 { color: #104249; }
 
-/* Ecwid single-product buttons on book pages (scoped to .buy .ecsp; /cart/ is untouched) */
-.buy .ecsp .form-control__button, .buy .ecsp button.form-control__button, .buy .ecsp .details-product-purchase button, .buy .ecsp .ecsp-btn {
+/* Ecwid single-product buttons on book pages (scoped to .buy .ecsp; /cart/ is untouched).
+   Live DOM: button.ecwid-btn.ecwid-btn--primary.ecwid-btn--addToBag > span */
+.buy .ecsp button.ecwid-btn, .buy .ecsp .ecwid-btn--primary, .buy .ecsp .ecwid-btn--addToBag, .buy .ecsp .ecwid-btn--actionOK,
+.buy .ecsp .form-control__button, .buy .ecsp .details-product-purchase button {
   background: var(--btn-teal) !important; background-image: none !important; color: #fff !important; border: 2px solid var(--btn-teal) !important;
   border-radius: 2px !important; font-family: var(--font-body) !important; box-shadow: none !important; min-height: 46px; cursor: pointer;
 }
-.buy .ecsp .form-control__button *, .buy .ecsp .details-product-purchase button * { color: #fff !important; font-family: var(--font-body) !important; fill: #fff !important; }
-.buy .ecsp .form-control__button:hover, .buy .ecsp .details-product-purchase button:hover, .buy .ecsp .ecsp-btn:hover {
+.buy .ecsp button.ecwid-btn span, .buy .ecsp .ecwid-btn--primary span, .buy .ecsp .form-control__button * { color: #fff !important; font-family: var(--font-body) !important; fill: #fff !important; }
+.buy .ecsp button.ecwid-btn:hover, .buy .ecsp .ecwid-btn--primary:hover, .buy .ecsp .ecwid-btn--addToBag:hover,
+.buy .ecsp .form-control__button:hover, .buy .ecsp .details-product-purchase button:hover {
   background: var(--btn-teal-dark) !important; border-color: var(--btn-teal-dark) !important; color: #fff !important;
 }
+.buy .ecsp button.ecwid-btn:focus-visible, .buy .ecsp .ecwid-btn--primary:focus-visible,
 .buy .ecsp .form-control__button:focus-visible, .buy .ecsp .details-product-purchase button:focus-visible { outline: 3px solid var(--focus) !important; outline-offset: 3px !important; }
