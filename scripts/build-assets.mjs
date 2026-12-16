@@ -2,8 +2,8 @@
 import sharp from 'sharp';
 import { writeFileSync } from 'node:fs';
 const LOGO = 'src/assets/brand/logo_tiltan.png';
-const GREEN = { r: 0x3d, g: 0x6b, b: 0x4f };
-const CREAM = { r: 0xfa, g: 0xf6, b: 0xec, alpha: 1 };
+const GREEN = { r: 0x10, g: 0x42, b: 0x49 };
+const CREAM = { r: 0xf6, g: 0xf0, b: 0xde, alpha: 1 };
 
 // Clover occupies the top ~90px, centered around x=280..405 of the 506x310 logo.
 const { data, info } = await sharp(LOGO).extractChannel('alpha').raw().toBuffer({ resolveWithObject: true });
@@ -32,8 +32,8 @@ const head = Buffer.alloc(6 + 16 * imgs.length); head.writeUInt16LE(1, 2); head.
 let off = head.length;
 imgs.forEach((b, i) => { const o = 6 + 16 * i; head[o] = sizes[i]; head[o + 1] = sizes[i]; head.writeUInt16LE(1, o + 4); head.writeUInt16LE(32, o + 6); head.writeUInt32LE(b.length, o + 8); head.writeUInt32LE(off, o + 12); off += b.length; });
 writeFileSync('public/favicon.ico', Buffer.concat([head, ...imgs]));
-// SVG favicon: simplified clover (3 leaves + heart-shaped lower leaf) in brand green
-writeFileSync('public/favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g fill="#3d6b4f"><ellipse cx="50" cy="20" rx="17" ry="15"/><ellipse cx="22" cy="46" rx="17" ry="14"/><ellipse cx="78" cy="46" rx="17" ry="14"/><path d="M50 40 L68 78 Q50 90 32 78 Z"/></g></svg>\n`);
+// SVG favicon: simplified clover (3 leaves + heart-shaped lower leaf) in brand teal
+writeFileSync('public/favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g fill="#104249"><ellipse cx="50" cy="20" rx="17" ry="15"/><ellipse cx="22" cy="46" rx="17" ry="14"/><ellipse cx="78" cy="46" rx="17" ry="14"/><path d="M50 40 L68 78 Q50 90 32 78 Z"/></g></svg>\n`);
 // OG image 1200x630: logo on cream
 const logo = await sharp(LOGO).resize({ height: 340 }).png().toBuffer();
 await sharp({ create: { width: 1200, height: 630, channels: 4, background: CREAM } }).composite([{ input: logo, gravity: 'center' }]).png().toFile('public/og-default.png');

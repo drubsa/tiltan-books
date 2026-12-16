@@ -2,29 +2,33 @@
 
 Anchor: the hand-lettered "תלתן" logo with its four-leaf clover (`src/assets/brand/logo_tiltan.png`). It is kept unaltered (black on transparent). The clover was cropped out of it for the favicon set (`scripts/build-assets.mjs`, re-run with `npm run assets`).
 
-## Palette
-| Token | Hex | Use |
+## Palette (taken from the original Wix site, tiltanbooks.com)
+| Token | Hex | Use / source in original |
 |---|---|---|
-| `--cream` | `#faf6ec` | page background (warm paper) |
-| `--paper` | `#fffdf7` | cards, header |
-| `--sand` | `#efe7d3` | cover backdrop, bands |
-| `--clover` | `#3d6b4f` | primary (buttons, active nav, favicon) |
-| `--clover-dark` | `#2b4a37` | headings, links, footer/contact strip |
-| `--sage` / `--sage-soft` | `#7d9a78` / `#e4ebdc` | borders, tinted sections |
-| `--earth` | `#8c4e2a` | accent: prices, badges, link hover |
-| `--earth-soft` | `#f2e1d2` | badges, notes, draft highlight |
-| `--ink` / `--muted` | `#2b2a25` / `#5b594f` | text / secondary text |
-| `--focus` | `#1f5fbf` | focus ring (always 3px) |
+| `--cream` | `#f6f0de` | page + header + hero bg; sampled from screenshots / `--bg-overlay` rgb(246,240,222) |
+| `--paper` | `#faf8f0` | light band, cards; rgb(250,248,240) in page CSS |
+| `--white` | `#fefdfb` | nav tabs (screenshot sample) |
+| `--sand` | `#ede8d8` | footer, badges, table heads; Wix `color_22`. Active nav tab `#ede9e1` |
+| `--tan` | `#d5c5ad` | tan band (series, contact strip); rgb(213,197,173) in page CSS |
+| `--line` | `#dbd3bf` | hairlines; Wix `color_23` |
+| `--edge` | `#8a7f62` | control borders (darkened Wix `color_24` #ada284 for 3:1) |
+| `--teal` | `#104249` | links, CTA buttons, cart icon — the original's link/CTA text colour (inline `#104249`) |
+| `--teal-dark` | `#0b2f34` | button hover (derived) |
+| `--head` | `#6b533f` | headings — original inline `#6B533F` |
+| `--head-red` | `#662715` | headings on tan bands — Wix `color_34` / screenshot |
+| `--earth` | `#784622` | prices, accents — Wix `color_30` |
+| `--ink` / `--muted` | `#444444` / `#605e5e` | nav text / body text (original `--txt:68,68,68`, Wix `color_14`) |
+| `--focus` | `#1f5fbf` | focus ring (3px) |
 
-Contrast (WCAG AA, computed): ink on cream 13.3:1, muted on cream 6.5:1, clover on cream 5.7:1, white on clover 6.2:1, white on clover-dark 9.8:1, earth on cream 6.0:1, earth on earth-soft 5.1:1.
+Contrast is AA throughout (muted on cream ≈ 5.9:1, head on cream ≈ 6.3:1, teal on cream ≈ 10:1, white on teal ≈ 11:1). The `035244_*~mv2.png` 200×200 tiles in the original audit are translucent pink/teal overlays, not the flat cream page background, so no texture is used.
 
-## Fonts (self-hosted via @fontsource, Hebrew + Latin subsets only)
-- Headings: **Frank Ruhl Libre** 500/700 — warm, bookish Hebrew serif.
-- Body/UI: **Assistant** 400/600/700 — clean, highly readable Hebrew sans.
-- Fallback stacks: David Libre / Times for headings; Heebo / system-ui for body.
+## Fonts (self-hosted via @fontsource, Hebrew + Latin subsets)
+- Headings and body/UI: **Varela Round** 400 (the original's inline `font-family: varela round`), one weight only — headings are not synthesised bold.
+- Fallback: Arial Hebrew / Arial / Segoe UI / system-ui.
+- Frank Ruhl Libre and Assistant were removed.
 
 ## Shape & motion
-Rounded (10px) cards, pill buttons and chips, soft shadows; covers shown with a subtle shadow at natural size (low-res 300×400 covers are never upscaled). Motion is minimal and disabled under `prefers-reduced-motion`.
+Original look: square-cornered (2px) buttons, chips and cards; full-width tab nav (white tabs, active `#ede9e1`) under a logo + italic tagline row; teal CTA. Motion minimal, disabled under `prefers-reduced-motion`.
 
 ## Favicons / images
 `public/favicon.ico` (32+48), `favicon.svg` (simplified clover), `favicon-32.png`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` (180, on cream), `og-default.png` (1200×630 logo on cream).

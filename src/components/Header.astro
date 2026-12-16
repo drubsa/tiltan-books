@@ -14,18 +14,12 @@ const isCur = (href: string) => (href === '/' ? current === '/' : current.starts
   <div class="wrap site-header__bar">
     <a class="brand" href={localePath('/')} aria-label={`${t('site.name')} – ${t('nav.home')}`}>
       <Image src={logo} alt={t('site.logoAlt')} width={110} height={67} loading="eager" class="brand__logo" />
+      <span class="brand__tag" aria-hidden="true">{t('site.tagline')}</span>
     </a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
       <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <span>{t('nav.menu')}</span>
     </button>
-    <nav id="site-nav" class="site-nav" aria-label={t('nav.label')}>
-      <ul>
-        {items.map(([href, key]) => (
-          <li><a href={localePath(href)} aria-current={isCur(href) ? 'page' : undefined}>{t(`nav.${key}`)}</a></li>
-        ))}
-      </ul>
-    </nav>
     <div class="cart">
       <a class="cart-link" href={localePath('/cart/')} aria-label={t('nav.cart')}>
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
@@ -33,6 +27,13 @@ const isCur = (href: string) => (href === '/' ? current === '/' : current.starts
       </a>
     </div>
   </div>
+  <nav id="site-nav" class="site-nav" aria-label={t('nav.label')}>
+    <ul>
+      {items.map(([href, key]) => (
+        <li><a href={localePath(href)} aria-current={isCur(href) ? 'page' : undefined}>{t(`nav.${key}`)}</a></li>
+      ))}
+    </ul>
+  </nav>
 </header>
 <script define:vars={{ cartLabel: t('nav.cart') }}>
   (function () {
