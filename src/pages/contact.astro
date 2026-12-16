@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Rich from '../components/Rich.astro';
+import { useTranslations } from '../i18n';
+import { breadcrumbLd } from '../lib/schema';
+import { SITE } from '../config';
+const t = useTranslations();
+const crumbs = [{ name: t('nav.home'), path: '/' }, { name: t('nav.contact'), path: '/contact/' }];
+const wa = `https://wa.me/${SITE.phoneIntl.replace('+', '')}`;
+---
+<Base title={t('contact.title')} description={t('contact.description')} path="/contact/" jsonLd={[breadcrumbLd(crumbs)]}>
+  <div class="wrap">
+    <Breadcrumbs items={[{ name: t('nav.home'), href: '/' }, { name: t('nav.contact') }]} />
+    <div class="page-head"><h1>{t('contact.h1')}</h1><p class="lead">{t('contact.lead')}</p></div>
+    <div class="contact-grid section">
+      <div>
+        <ul class="plain contact-list">
+          <li><strong>{t('contact.email')}:</strong> <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          <li><strong>{t('contact.phone')}:</strong> <a href={`tel:${SITE.phoneIntl}`} dir="ltr">{SITE.phone}</a></li>
+          <li><a href={wa} rel="noopener"><Rich text={t('contact.whatsapp')} /></a></li>
+        </ul>
+        <p class="small">{t('contact.shipping')}</p>
+      </div>
+      <div>
+        <h2>{t('contact.formTitle')}</h2>
+        <!--
+          PLACEHOLDER FORM (no third-party service, by design): a plain mailto form.
+          It opens the visitor's mail client addressed to the publisher. A real form
+          backend ("טופס – יחובר בהמשך") can replace the action later.
+        -->
+        <form class="form" id="contact-form" action={`mailto:${SITE.email}`} method="post" enctype="text/plain" data-subject={t('contact.formSubject')}>
+          <div><label for="c-name">{t('contact.name')}</label><input type="text" id="c-name" name="name" autocomplete="name" required /></div>
+          <div><label for="c-email">{t('contact.emailField')}</label><input type="email" id="c-email" name="email" autocomplete="email" required dir="ltr" /></div>
+          <div><label for="c-msg">{t('contact.message')}</label><textarea id="c-msg" name="message" required></textarea></div>
+          <div><button class="btn" type="submit">{t('contact.send')}</button></div>
+          <p class="note">{t('contact.formNote')}</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</Base>
+<script>
+  const f = document.getElementById('contact-form') as HTMLFormElement | null;
+  f?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(f);
+    const body = `${d.get('message')}\n\n— ${d.get('name')} (${d.get('email')})`;
+    const addr = f.getAttribute('action')!.replace('mailto:', '');
+    location.href = `mailto:${addr}?subject=${encodeURIComponent(f.dataset.subject!)}&body=${encodeURIComponent(body)}`;
+  });
+</script>

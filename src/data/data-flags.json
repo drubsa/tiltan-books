@@ -1,0 +1,80 @@
+[
+ {
+  "id": "p98885450",
+  "title": "דבורים",
+  "kind": "truncated",
+  "note": "Original description ends with a dangling \"מתוך\" (text appears cut off, probably a reference to a GA volume). Dangling word removed."
+ },
+ {
+  "id": "p99269603",
+  "title": "מדעי הטבע - פיסיקה חלק א",
+  "kind": "cleaned",
+  "note": "Stray leading apostrophe removed from the title."
+ },
+ {
+  "id": "p109028248",
+  "title": "מדעי הטבע - פיסיקה חלק ב",
+  "kind": "cleaned",
+  "note": "Stray leading apostrophe removed from the title."
+ },
+ {
+  "id": "p110983909",
+  "title": "ייחודו של אוונגליון יוחנן",
+  "kind": "garbled-pages",
+  "note": "Original text read \"2 91 עמודים\" (garbled; could be 291 or 91 or other). Page count left empty and the garbled string removed from the visible description. Needs the real page count."
+ },
+ {
+  "id": "p110983909",
+  "title": "ייחודו של אוונגליון יוחנן",
+  "kind": "cleaned",
+  "note": "Typo \"אווגנליון\" corrected to \"אוונגליון\" in the description."
+ },
+ {
+  "id": "p116120084",
+  "title": "משימתן של נפשות העמים",
+  "kind": "truncated",
+  "note": "Original description ends with a dangling \"מתוך\" (text appears cut off, probably a reference to a GA volume). Dangling word removed."
+ },
+ {
+  "id": "p116120084",
+  "title": "משימתן של נפשות העמים",
+  "kind": "cleaned",
+  "note": "Description had an unclosed parenthesis \"(ההרצאות ניתנו באוסלו בירת נורבגיה\" — closing parenthesis added."
+ },
+ {
+  "id": "p99404696",
+  "title": "אנתרופוסופיה מן המסד",
+  "kind": "cleaned",
+  "note": "Double space in the title collapsed."
+ },
+ {
+  "id": "p99322895",
+  "title": "עיונים אזוטריים כרך י\"ב",
+  "kind": "missing-description",
+  "note": "No description on the original product page. Neutral placeholder used; the lecture list on the page comes from the lecture index files."
+ },
+ {
+  "id": "p99406959",
+  "title": "האל שאתנו - הופעת הכריסטוס בספרה האתרית",
+  "kind": "seo-mismatch",
+  "note": "On Wix/Ecwid this product carried another book's SEO title/description/structured data (\"קווי יסוד לתיאוריה של ההכרה\"). The new site uses its own real title and description; verify nothing else is wrong."
+ },
+ {
+  "id": "p99425271",
+  "title": "הטמפרמנטים האנושיים",
+  "kind": "compiled-by",
+  "note": "Compiled/edited by קורט אנגלר-פאיה (from the description); no author field existed. Shown as \"ליקט ועיבד\" — verify wording."
+ },
+ {
+  "id": "p99708666",
+  "title": "מדיטציות ואמרות התבוננות",
+  "kind": "translator",
+  "note": "Only book with a stated translator (אלישע אבשלום, from its description)."
+ },
+ {
+  "id": "p116120084",
+  "title": "משימתן של נפשות העמים",
+  "kind": "source-note",
+  "note": "Ecwid hosted page had no server-rendered data; audit took it from the rendered page. Spot-check price/description."
+ }
+]

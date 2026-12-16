@@ -1,0 +1,20 @@
+---
+import Cover from './Cover.astro';
+import { bookPath, catKey, priceFmt, type Book } from '../lib/books';
+import { useTranslations } from '../i18n';
+interface Props { book: Book; badge?: string; filterable?: boolean; headingLevel?: 'h2' | 'h3' }
+const { book, badge, filterable = false, headingLevel = 'h3' } = Astro.props;
+const t = useTranslations();
+const H = headingLevel;
+---
+<article class="card" data-cat={filterable ? catKey(book) : undefined} data-search={filterable ? `${book.title} ${book.author}` : undefined}>
+  <a class="card__cover" href={bookPath(book)} tabindex="-1" aria-hidden="true">
+    <Cover book={book} width={200} sizes="(min-width: 900px) 200px, 42vw" />
+  </a>
+  <div class="card__body">
+    {badge && <span class="badge">{badge}</span>}
+    <H class="card__title"><a href={bookPath(book)}>{book.title}</a></H>
+    <p class="card__meta">{t(`categories.${catKey(book)}.name`)}</p>
+    <p class="card__price"><span class="visually-hidden">{t('common.price')}: </span>{priceFmt(book.price)} {t('common.currency')}</p>
+  </div>
+</article>

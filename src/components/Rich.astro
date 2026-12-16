@@ -1,0 +1,8 @@
+---
+import { rich } from '../lib/rich';
+import { useTranslations } from '../i18n';
+interface Props { text: string; tag?: string; class?: string }
+const { text, tag: Tag = 'span', class: cls } = Astro.props;
+const t = useTranslations();
+---
+<Tag class={cls} set:html={rich(text, t('draft.title'))} />

@@ -1,0 +1,83 @@
+---
+import Base from '../../layouts/Base.astro';
+import BookCard from '../../components/BookCard.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { useTranslations } from '../../i18n';
+import { books, CATEGORY_ORDER, catKey, bookPath } from '../../lib/books';
+import { breadcrumbLd } from '../../lib/schema';
+import { SITE } from '../../config';
+
+const t = useTranslations();
+const counts = Object.fromEntries(CATEGORY_ORDER.map((k) => [k, books.filter((b) => catKey(b) === k).length]));
+const crumbs = [{ name: t('nav.home'), path: '/' }, { name: t('nav.books'), path: '/books/' }];
+const itemList = {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: t('catalog.h1'),
+  itemListElement: books.map((b, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(bookPath(b), SITE.url).href, name: b.title })),
+};
+---
+<Base title={t('catalog.title')} description={t('catalog.description')} path="/books/" jsonLd={[breadcrumbLd(crumbs), itemList]}>
+  <div class="wrap">
+    <Breadcrumbs items={[{ name: t('nav.home'), href: '/' }, { name: t('nav.books') }]} />
+    <div class="page-head">
+      <h1>{t('catalog.h1')}</h1>
+      <p class="lead">{t('catalog.lead')}</p>
+    </div>
+
+    <!-- Filter UI is hidden until the script runs; without JS the whole catalog is shown. -->
+    <div class="search" id="search" hidden>
+      <label for="q">{t('catalog.searchLabel')}</label>
+      <input type="search" id="q" placeholder={t('catalog.searchPlaceholder')} autocomplete="off" />
+    </div>
+    <ul class="filters" id="filters" role="group" aria-label={t('catalog.filterLabel')} hidden>
+      <li><button type="button" class="chip" data-cat="all" aria-pressed="true">{t('catalog.all')} ({books.length})</button></li>
+      {CATEGORY_ORDER.map((k) => <li><button type="button" class="chip" data-cat={k} aria-pressed="false">{t(`categories.${k}.name`)} ({counts[k]})</button></li>)}
+    </ul>
+    <p class="count" id="count" role="status" aria-live="polite"></p>
+
+    <div class="grid" id="book-grid" data-total={books.length} data-count-tpl={t('catalog.count', { n: '{n}', total: '{total}' })}>
+      {books.map((b) => <BookCard book={b} filterable headingLevel="h2" />)}
+    </div>
+    <p id="empty" hidden>{t('catalog.empty')}</p>
+  </div>
+</Base>
+
+<script>
+  const grid = document.getElementById('book-grid')!;
+  const cards = [...grid.querySelectorAll<HTMLElement>('.card')];
+  const filters = document.getElementById('filters')!;
+  const search = document.getElementById('search')!;
+  const q = document.getElementById('q') as HTMLInputElement;
+  const countEl = document.getElementById('count')!;
+  const empty = document.getElementById('empty')!;
+  const tpl = grid.dataset.countTpl!;
+  const total = grid.dataset.total!;
+  const chips = [...filters.querySelectorAll<HTMLButtonElement>('.chip')];
+  const valid = new Set(chips.map((c) => c.dataset.cat));
+  let cat = new URLSearchParams(location.search).get('c') ?? 'all';
+  if (!valid.has(cat)) cat = 'all';
+
+  function apply(updateUrl = false) {
+    const needle = q.value.trim().toLowerCase();
+    let n = 0;
+    for (const c of cards) {
+      const show = (cat === 'all' || c.dataset.cat === cat) && (!needle || (c.dataset.search ?? '').toLowerCase().includes(needle));
+      c.hidden = !show;
+      if (show) n++;
+    }
+    chips.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === cat)));
+    countEl.textContent = tpl.replace('{n}', String(n)).replace('{total}', total);
+    empty.hidden = n > 0;
+    if (updateUrl) {
+      const u = new URL(location.href);
+      if (cat === 'all') u.searchParams.delete('c'); else u.searchParams.set('c', cat);
+      history.replaceState(null, '', u);
+    }
+  }
+  filters.hidden = false; search.hidden = false;
+  filters.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.chip');
+    if (b) { cat = b.dataset.cat!; apply(true); }
+  });
+  q.addEventListener('input', () => apply());
+  apply();
+</script>

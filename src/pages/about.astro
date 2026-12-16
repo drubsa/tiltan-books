@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Rich from '../components/Rich.astro';
+import { useTranslations } from '../i18n';
+import { breadcrumbLd } from '../lib/schema';
+const t = useTranslations();
+const crumbs = [{ name: t('nav.home'), path: '/' }, { name: t('nav.about'), path: '/about/' }];
+---
+<Base title={t('about.title')} description={t('about.description')} path="/about/" jsonLd={[breadcrumbLd(crumbs)]}>
+  <div class="wrap">
+    <Breadcrumbs items={[{ name: t('nav.home'), href: '/' }, { name: t('nav.about') }]} />
+    <div class="page-head prose">
+      <h1>{t('about.h1')}</h1>
+      <p class="lead">{t('about.lead')}</p>
+      <Rich tag="p" text={t('about.p1')} />
+      <p>{t('about.p2')}</p>
+      <Rich tag="p" text={t('about.p3')} />
+      <Rich tag="p" text={t('about.p4')} />
+      <Rich tag="p" text={t('about.p5')} />
+      <h2>{t('about.workTitle')}</h2>
+      <ul>
+        <li><a href="/books/">{t('about.work1')}</a></li>
+        <li><a href="/iyunim/">{t('about.work2')}</a></li>
+        <li><a href="/subject-index/">{t('about.work3')}</a></li>
+      </ul>
+      <h2>{t('about.bulkTitle')}</h2>
+      <p>{t('about.bulk')} <a href="/contact/">{t('nav.contact')}</a>.</p>
+    </div>
+  </div>
+</Base>

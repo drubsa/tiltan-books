@@ -1,0 +1,4 @@
+node_modules
+site-output
+.astro
+.DS_Store

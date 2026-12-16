@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { useTranslations } from '../i18n';
+import { breadcrumbLd } from '../lib/schema';
+const t = useTranslations();
+const PDF = '/subject_index_mafteach_inyanim.pdf';
+const crumbs = [{ name: t('nav.home'), path: '/' }, { name: t('nav.subjectIndex'), path: '/subject-index/' }];
+---
+<Base title={t('subjectIndex.title')} description={t('subjectIndex.description')} path="/subject-index/" jsonLd={[breadcrumbLd(crumbs)]}>
+  <div class="wrap">
+    <Breadcrumbs items={[{ name: t('nav.home'), href: '/' }, { name: t('nav.subjectIndex') }]} />
+    <div class="page-head prose">
+      <h1>{t('subjectIndex.h1')}</h1>
+      <p class="lead">{t('subjectIndex.p1')}</p>
+      <p>{t('subjectIndex.p2')}</p>
+      <p>{t('subjectIndex.p3')}</p>
+      <p>{t('subjectIndex.p4')}</p>
+      <div class="btn-row">
+        <a class="btn" href={PDF} target="_blank" rel="noopener">{t('subjectIndex.open')}</a>
+        <a class="btn btn--ghost" href={PDF} download>{t('subjectIndex.download')}</a>
+      </div>
+      <p class="small">{t('subjectIndex.fileNote')}</p>
+    </div>
+    <section class="section" aria-labelledby="emb-h">
+      <h2 id="emb-h" class="visually-hidden">{t('subjectIndex.embedTitle')}</h2>
+      <object class="pdf-embed" data={`${PDF}#view=FitH`} type="application/pdf" aria-label={t('subjectIndex.embedTitle')}>
+        <p><a href={PDF}>{t('subjectIndex.embedFallback')}</a></p>
+      </object>
+    </section>
+  </div>
+</Base>

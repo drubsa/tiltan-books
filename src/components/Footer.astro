@@ -1,0 +1,28 @@
+---
+import { useTranslations, localePath } from '../i18n';
+import { SITE } from '../config';
+const t = useTranslations();
+const items = [['/', 'home'], ['/books/', 'books'], ['/iyunim/', 'iyunim'], ['/subject-index/', 'subjectIndex'], ['/about/', 'about'], ['/contact/', 'contact']] as const;
+---
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <section aria-labelledby="f-contact">
+      <h2 id="f-contact" class="footer-h">{t('footer.contact')}</h2>
+      <ul class="plain">
+        <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        <li><a href={`tel:${SITE.phoneIntl}`} dir="ltr">{SITE.phone}</a></li>
+      </ul>
+    </section>
+    <nav aria-labelledby="f-nav">
+      <h2 id="f-nav" class="footer-h">{t('footer.navigate')}</h2>
+      <ul class="plain">
+        {items.map(([href, key]) => <li><a href={localePath(href)}>{t(`nav.${key}`)}</a></li>)}
+      </ul>
+    </nav>
+    <section class="footer-brand">
+      <p>{t('footer.rights')}</p>
+      <label class="draft-toggle"><input type="checkbox" id="draft-toggle" /> {t('footer.drafts')}</label>
+      <p class="small">{t('footer.draftsNote')}</p>
+    </section>
+  </div>
+</footer>

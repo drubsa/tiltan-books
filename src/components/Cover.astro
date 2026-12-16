@@ -1,0 +1,13 @@
+---
+// Optimised cover. Never upscales: requested widths are capped at the source width.
+import { Image } from 'astro:assets';
+import { coverOf, type Book } from '../lib/books';
+interface Props { book: Book; width: number; sizes?: string; loading?: 'lazy' | 'eager'; class?: string }
+const { book, width, sizes, loading = 'lazy', class: cls } = Astro.props;
+const src = coverOf(book);
+const cap = (w: number) => Math.min(w, src.width);
+const target = cap(width * 2);
+const widths = [...new Set([cap(width), cap(width * 1.5), target])];
+const alt = `כריכת הספר ${book.title}`;
+---
+<Image src={src} alt={alt} width={target} widths={widths} sizes={sizes ?? `${width}px`} format="webp" quality={82} loading={loading} decoding="async" class={cls} />

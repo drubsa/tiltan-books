@@ -1,0 +1,105 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/Cover.astro';
+import BookCard from '../../components/BookCard.astro';
+import BuyWidget from '../../components/BuyWidget.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { useTranslations } from '../../i18n';
+import { books, bookPath, catKey, coverOf, related, priceFmt, lecturesOfVolume, bookOfVolume, volumes } from '../../lib/books';
+import { bookLd, breadcrumbLd } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return books.map((book) => ({ params: { slug: book.slug }, props: { book } }));
+}
+const { book } = Astro.props;
+const t = useTranslations();
+const cat = catKey(book);
+const lectures = book.volume ? lecturesOfVolume(book.volume) : [];
+
+let description = book.description;
+if (book.volume) {
+  description = lectures.length ? t('book.volumeIntro', { n: book.volume, k: lectures.length }) : book.description;
+}
+const sample = lectures.slice(0, 3).map((l) => l.title.replace(/\s*\/\s*\d+$/, '')).filter((x, i, a) => a.indexOf(x) === i).join('، ');
+const trim = (s: string, n = 155) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n)).replace(/[,\s.،:-]+$/, '') + '…');
+const metaDesc = book.volume
+  ? trim(t('book.volumeMeta', { title: book.title, k: lectures.length, sample }), 200)
+  : book.description && book.description !== 'תיאור הספר יתווסף בקרוב.' ? trim(`${book.title} – ${book.description}`) : t('book.descriptionFallback', { title: book.title, author: book.author });
+
+const src = coverOf(book);
+const og = await getImage({ src, width: Math.min(src.width, 800), format: 'jpeg', quality: 85 });
+const ogUrl = new URL(og.src, Astro.site).href;
+
+const crumbs = [
+  { name: t('nav.home'), path: '/' }, { name: t('nav.books'), path: '/books/' },
+  ...(book.volume ? [{ name: t('nav.iyunim'), path: '/iyunim/' }] : []),
+  { name: book.title, path: bookPath(book) },
+];
+const rel = related(book, 4);
+const vi = book.volume ? volumes.findIndex((v) => v.id === book.id) : -1;
+const prev = vi > 0 ? volumes[vi - 1] : null;
+const next = vi >= 0 && vi < volumes.length - 1 ? volumes[vi + 1] : null;
+const placeholder = description === 'תיאור הספר יתווסף בקרוב.';
+---
+<Base
+  title={`${book.title} | ${t('book.titleSuffix')}`}
+  description={metaDesc}
+  path={bookPath(book)}
+  image={ogUrl}
+  imageAlt={`כריכת הספר ${book.title}`}
+  ogType="book"
+  ecwid="product"
+  jsonLd={[bookLd(book, metaDesc, ogUrl), breadcrumbLd(crumbs)]}
+>
+  <div class="wrap">
+    <Breadcrumbs items={[
+      { name: t('nav.home'), href: '/' }, { name: t('nav.books'), href: '/books/' },
+      ...(book.volume ? [{ name: t('nav.iyunim'), href: '/iyunim/' }] : []),
+      { name: book.title },
+    ]} />
+    <article class="book" data-draft-source={placeholder ? 'missing-description' : undefined}>
+      <div class="book__cover"><Cover book={book} width={320} sizes="(min-width: 52rem) 320px, 70vw" loading="eager" /></div>
+      <div>
+        <h1>{book.title}</h1>
+        <p class="book__author">
+          {t('common.author')} {book.author}{book.translator && <> · {t('common.translator')}: {book.translator}</>}{book.compiledBy && <> · {t('common.compiledBy')}: {book.compiledBy}</>}
+        </p>
+        <p class="price"><span class="visually-hidden">{t('common.price')}: </span>{priceFmt(book.price)} {t('common.currency')}</p>
+        <BuyWidget book={book} />
+        <div class="book__desc">
+          {description && (placeholder ? <p><mark class="draft" data-draft title={t('draft.title')}>{description}</mark></p> : <p>{description}</p>)}
+        </div>
+        <h2 class="visually-hidden">{t('book.details')}</h2>
+        <dl class="facts">
+          <dt>{t('common.category')}</dt><dd><a href={`/books/?c=${cat}`}>{t(`categories.${cat}.name`)}</a></dd>
+          {book.pages ? <><dt>{t('common.pages')}</dt><dd>{book.pages}</dd></> : null}
+          {book.ga ? <><dt>{t('common.ga')}</dt><dd>{book.ga}</dd></> : null}
+          {book.isbn ? <><dt>ISBN</dt><dd>{book.isbn}</dd></> : null}
+        </dl>
+        {lectures.length > 0 && (
+          <section aria-labelledby="lec-h">
+            <h2 id="lec-h">{t('book.lectures')}</h2>
+            <p class="small">{t('book.lecturesNote')}</p>
+            <ol class="lecture-list">
+              {lectures.map((l) => <li>{l.title} <small>· {l.place}, {l.date} · {l.ga}</small></li>)}
+            </ol>
+            <p><a href="/iyunim/#index">{t('book.toSeries')}</a></p>
+          </section>
+        )}
+      </div>
+    </article>
+
+    {book.volume && (
+      <nav class="series-nav" aria-label={t('book.seriesNav')}>
+        {prev ? <a class="btn btn--ghost" href={bookPath(prev)} rel="prev">→ {t('book.prev')}</a> : <span />}
+        {next ? <a class="btn btn--ghost" href={bookPath(next)} rel="next">{t('book.next')} ←</a> : <span />}
+      </nav>
+    )}
+
+    <section class="section" aria-labelledby="rel-h">
+      <div class="section-head"><h2 id="rel-h">{t('book.related')}</h2><a href={`/books/?c=${cat}`}>{t('common.allBooks')} ←</a></div>
+      <div class="grid">{rel.map((r) => <BookCard book={r} />)}</div>
+    </section>
+  </div>
+</Base>

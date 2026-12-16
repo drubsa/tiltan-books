@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { useTranslations } from '../i18n';
+import { SITE } from '../config';
+const t = useTranslations();
+const fallback = `https://store${SITE.ecwidStoreId}.company.site/`;
+---
+<Base title={t('cart.title')} description={t('cart.description')} path="/cart/" ecwid="store" noindex>
+  <div class="wrap">
+    <Breadcrumbs items={[{ name: t('nav.home'), href: '/' }, { name: t('nav.cart') }]} />
+    <div class="page-head"><h1>{t('cart.h1')}</h1><p class="lead">{t('cart.lead')}</p></div>
+    <!-- Ecwid storefront container: hosts the cart + checkout pages (#!/~/cart). -->
+    <div id="my-store-12986297" class="ecwid-store-host"></div>
+    <noscript><p class="note">{t('cart.noscript')} <a href={fallback}>{t('cart.fallback')}</a></p></noscript>
+    <p class="small"><a href={fallback} rel="noopener">{t('cart.fallback')}</a></p>
+  </div>
+</Base>

@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import logo from '../assets/brand/logo_tiltan.png';
+import { useTranslations } from '../i18n';
+const t = useTranslations();
+---
+<Base title={t('notFound.title')} description={t('notFound.description')} path="/404/" noindex>
+  <div class="wrap nf">
+    <Image src={logo} alt="" width={180} />
+    <h1>{t('notFound.h1')}</h1>
+    <p class="lead" style="margin-inline:auto">{t('notFound.text')}</p>
+    <ul class="plain">
+      <li><a class="btn" href="/">{t('nav.home')}</a></li>
+      <li><a class="btn btn--ghost" href="/books/">{t('nav.books')}</a></li>
+      <li><a class="btn btn--ghost" href="/contact/">{t('nav.contact')}</a></li>
+    </ul>
+  </div>
+</Base>

@@ -1,0 +1,111 @@
+---
+import '@fontsource/frank-ruhl-libre/hebrew-500.css';
+import '@fontsource/frank-ruhl-libre/hebrew-700.css';
+import '@fontsource/frank-ruhl-libre/latin-500.css';
+import '@fontsource/assistant/hebrew-400.css';
+import '@fontsource/assistant/hebrew-600.css';
+import '@fontsource/assistant/hebrew-700.css';
+import '@fontsource/assistant/latin-400.css';
+import '@fontsource/assistant/latin-600.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { useTranslations, dirOf, ogLocale, defaultLocale, type Locale } from '../i18n';
+import { SITE } from '../config';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string; // canonical path e.g. "/books/"
+  image?: string; // absolute URL or site path
+  imageAlt?: string;
+  ogType?: 'website' | 'book' | 'article';
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+  ecwid?: 'product' | 'store';
+  lang?: Locale;
+}
+const { title, description, path, image, imageAlt, ogType = 'website', jsonLd = [], noindex = false, ecwid, lang = defaultLocale } = Astro.props;
+const t = useTranslations(lang);
+const canonical = new URL(path ?? Astro.url.pathname, SITE.url).href;
+const ogImage = new URL(image ?? '/og-default.png', SITE.url).href;
+const current = path ?? Astro.url.pathname;
+const ecwidSrc = `https://app.ecwid.com/script.js?${SITE.ecwidStoreId}&data_platform=code&data_date=${SITE.ecwidDataDate}`;
+---
+<!doctype html>
+<html lang={lang} dir={dirOf[lang]} class={SITE.showDraftsByDefault ? 'show-drafts' : ''} data-drafts-default={String(SITE.showDraftsByDefault)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#3d6b4f" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:site_name" content={t('site.name')} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+    {/* Future English: <link rel="alternate" hreflang="en" href="https://www.tiltanbooks.com/en/..."> */}
+    <script is:inline>
+      try { var s = localStorage.getItem('tiltan-drafts'); if (s !== null) document.documentElement.classList.toggle('show-drafts', s === '1'); } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{t('site.skip')}</a>
+    <Header current={current} ecwid={!!ecwid} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      const cb = document.getElementById('draft-toggle') as HTMLInputElement | null;
+      if (cb) {
+        const root = document.documentElement;
+        cb.checked = root.classList.contains('show-drafts');
+        cb.addEventListener('change', () => {
+          root.classList.toggle('show-drafts', cb.checked);
+          try { localStorage.setItem('tiltan-drafts', cb.checked ? '1' : '0'); } catch {}
+        });
+      }
+    </script>
+    {ecwid && (
+      <script is:inline define:vars={{ ecwidSrc, mode: ecwid }}>
+        // Ecwid is loaded only on pages that need it, asynchronously, after the page has loaded.
+        (function () {
+          function boot() {
+            var s = document.createElement('script');
+            s.src = ecwidSrc; s.async = true; s.charset = 'utf-8';
+            s.onload = function () {
+              try {
+                if (typeof xMinicart === 'function' && document.querySelector('.ec-cart-widget')) {
+                  xMinicart('style=', 'layout=Mini');
+                  document.documentElement.classList.add('ecwid-cart');
+                }
+                if (mode === 'product' && typeof xProduct === 'function') xProduct();
+                if (mode === 'store' && typeof xProductBrowser === 'function') xProductBrowser('categoriesPerRow=3', 'views=grid(20,3) list(60) table(60)', 'categoryView=grid', 'searchView=list', 'id=my-store-12986297');
+                document.dispatchEvent(new CustomEvent('ecwid:loaded'));
+              } catch (e) { document.dispatchEvent(new CustomEvent('ecwid:failed')); }
+            };
+            s.onerror = function () { document.dispatchEvent(new CustomEvent('ecwid:failed')); };
+            document.head.appendChild(s);
+          }
+          if (document.readyState === 'complete') boot(); else window.addEventListener('load', boot);
+        })();
+      </script>
+    )}
+  </body>
+</html>

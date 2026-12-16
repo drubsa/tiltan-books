@@ -1,0 +1,150 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/Cover.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { useTranslations } from '../../i18n';
+import { iyunim, volumes, bookPath, bookOfVolume } from '../../lib/books';
+import { breadcrumbLd } from '../../lib/schema';
+
+const t = useTranslations();
+const crumbs = [{ name: t('nav.home'), path: '/' }, { name: t('nav.iyunim'), path: '/iyunim/' }];
+---
+<Base title={t('iyunim.title')} description={t('iyunim.description')} path="/iyunim/" jsonLd={[breadcrumbLd(crumbs)]}>
+  <div class="wrap">
+    <Breadcrumbs items={[{ name: t('nav.home'), href: '/' }, { name: t('nav.iyunim') }]} />
+    <div class="page-head prose">
+      <h1>{t('iyunim.h1')}</h1>
+      <p class="lead">{t('iyunim.p1')}</p>
+      <p>{t('iyunim.p2')}</p>
+      <p>{t('iyunim.p3')}</p>
+      <p>{t('iyunim.p4')}</p>
+    </div>
+  </div>
+
+  <section class="section section--tint" aria-labelledby="vols-h">
+    <div class="wrap">
+      <h2 id="vols-h">{t('iyunim.volumesTitle')}</h2>
+      <ul class="vol-grid">
+        {volumes.map((v) => (
+          <li>
+            <a class="vol-tile" href={bookPath(v)}>
+              <Cover book={v} width={150} sizes="(min-width: 64rem) 150px, 40vw" />
+              {t('iyunim.volumeLabel', { n: v.volume! })}
+              <small>{t('iyunim.lecturesCount', { n: iyunim.volumes[v.volume! - 1].lectures.length })}</small>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="index" aria-labelledby="index-h">
+    <div class="wrap">
+      <h2 id="index-h">{t('iyunim.indexTitle')}</h2>
+      <p class="lead">{t('iyunim.indexLead')}</p>
+
+      <div class="search" id="lsearch" hidden>
+        <label for="lq">{t('iyunim.searchLabel')}</label>
+        <input type="search" id="lq" placeholder={t('iyunim.searchPlaceholder')} autocomplete="off" />
+      </div>
+      <p class="count" id="lcount" role="status" aria-live="polite" data-tpl={t('iyunim.shown', { n: '{n}' })}></p>
+
+      <div role="tablist" class="tabs" id="tabs" aria-label={t('iyunim.tabsLabel')} hidden>
+        <button class="tab" role="tab" id="tab-vol" aria-controls="panel-vol" aria-selected="true" type="button">{t('iyunim.tabByVolume')}</button>
+        <button class="tab" role="tab" id="tab-date" aria-controls="panel-date" aria-selected="false" tabindex="-1" type="button">{t('iyunim.tabByDate')}</button>
+      </div>
+
+      <!-- Both views are real content. Without JS they are simply stacked; with JS they become tabs. -->
+      <div class="panel" id="panel-vol" role="tabpanel" aria-labelledby="tab-vol" tabindex="0">
+        <h3 class="no-tabs-heading">{t('iyunim.tabByVolume')}</h3>
+        {iyunim.volumes.map((v) => {
+          const b = bookOfVolume(v.n);
+          return (
+            <details class="vol-block" id={`vol-${v.n}`} open={v.n === 1}>
+              <summary>{t('iyunim.volumeLabel', { n: v.n })} · {t('iyunim.lecturesCount', { n: v.lectures.length })}</summary>
+              <div class="table-wrap">
+                <table class="index">
+                  <caption class="visually-hidden">{b.title}</caption>
+                  <thead><tr><th scope="col">{t('iyunim.colTitle')}</th><th scope="col" class="num">{t('iyunim.colDate')}</th><th scope="col">{t('iyunim.colPlace')}</th><th scope="col" class="num">{t('iyunim.colGa')}</th></tr></thead>
+                  <tbody>
+                    {v.lectures.map((l) => <tr data-row><td>{l.title}</td><td class="num"><time datetime={l.iso}>{l.date}</time></td><td>{l.place}</td><td class="num">{l.ga}</td></tr>)}
+                  </tbody>
+                </table>
+              </div>
+              <a class="vol-block__link" href={bookPath(b)}>{t('common.viewBook')}: {b.title} ←</a>
+            </details>
+          );
+        })}
+      </div>
+
+      <div class="panel" id="panel-date" role="tabpanel" aria-labelledby="tab-date" tabindex="0">
+        <h3 class="no-tabs-heading">{t('iyunim.tabByDate')}</h3>
+        <div class="table-wrap">
+          <table class="index">
+            <caption class="visually-hidden">{t('iyunim.tabByDate')}</caption>
+            <thead><tr><th scope="col" class="num">{t('iyunim.colDate')}</th><th scope="col">{t('iyunim.colTitle')}</th><th scope="col">{t('iyunim.colPlace')}</th><th scope="col" class="num">{t('iyunim.colGa')}</th><th scope="col" class="num">{t('iyunim.colVolume')}</th></tr></thead>
+            <tbody>
+              {iyunim.byDate.map((l) => (
+                <tr data-row>
+                  <td class="num"><time datetime={l.iso}>{l.date}</time></td><td>{l.title}</td><td>{l.place}</td>
+                  <td class="num">{l.ga}</td>
+                  <td class="num"><a href={bookPath(bookOfVolume(l.volume))}>{l.volume}</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="small">{t('iyunim.gaNote')}</p>
+      <p id="lempty" hidden>{t('iyunim.noMatches')}</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const tabs = document.getElementById('tabs')!;
+  const tabBtns = [...tabs.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+  const panels = tabBtns.map((b) => document.getElementById(b.getAttribute('aria-controls')!)!);
+  const search = document.getElementById('lsearch')!;
+  const lq = document.getElementById('lq') as HTMLInputElement;
+  const countEl = document.getElementById('lcount')!;
+  const empty = document.getElementById('lempty')!;
+  document.querySelectorAll('.no-tabs-heading').forEach((h) => ((h as HTMLElement).hidden = true));
+  tabs.hidden = false; search.hidden = false;
+
+  function select(i: number, focus = false) {
+    tabBtns.forEach((b, j) => { b.setAttribute('aria-selected', String(i === j)); b.tabIndex = i === j ? 0 : -1; });
+    panels.forEach((p, j) => (p.hidden = i !== j));
+    if (focus) tabBtns[i].focus();
+    filter();
+  }
+  tabBtns.forEach((b, i) => b.addEventListener('click', () => select(i)));
+  tabs.addEventListener('keydown', (e) => {
+    const cur = tabBtns.findIndex((b) => b.getAttribute('aria-selected') === 'true');
+    // RTL: ArrowRight goes to the previous tab visually first; support both arrows cyclically
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); select((cur + 1) % tabBtns.length, true); }
+    if (e.key === 'Home') { e.preventDefault(); select(0, true); }
+    if (e.key === 'End') { e.preventDefault(); select(tabBtns.length - 1, true); }
+  });
+
+  function filter() {
+    const needle = lq.value.trim();
+    const active = panels.find((p) => !p.hidden)!;
+    let n = 0;
+    active.querySelectorAll<HTMLElement>('[data-row]').forEach((r) => {
+      const show = !needle || (r.textContent ?? '').includes(needle);
+      r.hidden = !show;
+      if (show) n++;
+    });
+    // open volume blocks that contain matches; hide empty ones while searching
+    active.querySelectorAll<HTMLDetailsElement>('details.vol-block').forEach((d) => {
+      const any = d.querySelector('[data-row]:not([hidden])');
+      d.hidden = !!needle && !any;
+      if (needle && any) d.open = true;
+    });
+    countEl.textContent = needle ? countEl.dataset.tpl!.replace('{n}', String(n)) : '';
+    empty.hidden = n > 0;
+  }
+  lq.addEventListener('input', filter);
+  select(location.hash === '#by-date' ? 1 : 0);
+</script>

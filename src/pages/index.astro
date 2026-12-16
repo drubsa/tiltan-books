@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import BookCard from '../components/BookCard.astro';
+import Cover from '../components/Cover.astro';
+import Rich from '../components/Rich.astro';
+import logo from '../assets/brand/logo_tiltan.png';
+import { useTranslations } from '../i18n';
+import { bookById, volumes, bookPath, CATEGORY_ORDER } from '../lib/books';
+import { organizationLd, websiteLd } from '../lib/schema';
+import { SITE } from '../config';
+
+const t = useTranslations();
+const featured = [
+  { book: bookById('654538942'), badge: t('common.newBadge'), text: t('home.featuredNutrition') },
+  { book: bookById('103990681'), badge: t('common.reissueBadge'), text: t('home.featuredMessages') },
+  { book: bookById('100305838'), badge: null, text: t('home.featuredWaldorf') },
+];
+---
+<Base title={t('home.title')} description={t('home.description')} path="/" jsonLd={[organizationLd(t('home.orgDescription')), websiteLd()]}>
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap hero__grid">
+      <div>
+        <h1 id="hero-h">{t('home.heroTitle')}</h1>
+        <p class="lead">{t('home.heroLead')}</p>
+        <Rich tag="p" class="lead" text={t('home.heroMission')} />
+        <div class="btn-row">
+          <a class="btn" href="/books/">{t('home.ctaCatalog')}</a>
+          <a class="btn btn--ghost" href="/iyunim/">{t('home.ctaIyunim')}</a>
+        </div>
+      </div>
+      <Image src={logo} alt={t('site.logoAlt')} width={340} class="hero__logo" loading="eager" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="featured-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="featured-h">{t('home.featuredTitle')}</h2><a href="/books/">{t('common.allBooks')} ←</a></div>
+      <div class="grid grid--featured">
+        {featured.map(({ book, badge, text }) => (
+          <div class="featured">
+            <BookCard book={book} badge={badge ?? undefined} />
+            <p class="card__text">{text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="series-h">
+    <div class="wrap series">
+      <div>
+        <h2 id="series-h">{t('home.seriesTitle')}</h2>
+        <p class="lead">{t('home.seriesLead')}</p>
+        <a class="btn" href="/iyunim/">{t('home.seriesCta')}</a>
+      </div>
+      <ul class="vol-row">
+        {volumes.map((v) => (
+          <li>
+            <a class="vol-tile" href={bookPath(v)}>
+              <Cover book={v} width={120} sizes="120px" />
+              {t('iyunim.volumeLabel', { n: v.volume! })}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="cats-h">
+    <div class="wrap">
+      <h2 id="cats-h">{t('home.categoriesTitle')}</h2>
+      <div class="cat-grid">
+        {CATEGORY_ORDER.map((k) => (
+          <a class="cat-tile" href={`/books/?c=${k}`}>
+            <strong>{t(`categories.${k}.name`)}</strong>
+            <Rich text={t(`categories.${k}.blurb`)} />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-strip" aria-labelledby="contact-h">
+    <div class="wrap">
+      <h2 id="contact-h">{t('home.contactTitle')}</h2>
+      <p>{t('home.contactText')}</p>
+      <div class="btn-row">
+        <a class="btn" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <a class="btn btn--ghost" href={`tel:${SITE.phoneIntl}`} dir="ltr">{SITE.phone}</a>
+        <a class="btn btn--ghost" href="/contact/">{t('nav.contact')}</a>
+      </div>
+    </div>
+  </section>
+</Base>

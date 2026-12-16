@@ -1,0 +1,13 @@
+---
+import { useTranslations } from '../i18n';
+interface Props { items: { name: string; href?: string }[] }
+const { items } = Astro.props;
+const t = useTranslations();
+---
+<nav class="breadcrumbs" aria-label={t('nav.breadcrumbs')}>
+  <ol>
+    {items.map((it, i) => (
+      <li>{it.href && i < items.length - 1 ? <a href={it.href}>{it.name}</a> : <span aria-current="page">{it.name}</span>}</li>
+    ))}
+  </ol>
+</nav>
