@@ -27,13 +27,31 @@ const isCur = (href: string) => (href === '/' ? current === '/' : current.starts
       </ul>
     </nav>
     <div class="cart">
-      {ecwid && <div class="ec-cart-widget" aria-label={t('nav.cart')}></div>}
       <a class="cart-link" href={localePath('/cart/')} aria-label={t('nav.cart')}>
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        <span class="cart-badge" hidden></span>
       </a>
     </div>
   </div>
 </header>
+<script define:vars={{ cartLabel: t('nav.cart') }}>
+  (function () {
+    var link = document.querySelector('.cart-link');
+    var badge = document.querySelector('.cart-badge');
+    if (!link || !badge) return;
+    var KEY = 'tiltan-cart-count';
+    function render(n) {
+      n = parseInt(n, 10);
+      if (!(n > 0)) { badge.hidden = true; badge.textContent = ''; link.setAttribute('aria-label', cartLabel); return; }
+      badge.hidden = false;
+      badge.textContent = n > 99 ? '99+' : String(n);
+      link.setAttribute('aria-label', cartLabel + ' (' + n + ')');
+    }
+    try { render(localStorage.getItem(KEY)); } catch (e) { render(0); }
+    document.addEventListener('tiltan:cart-count', function (e) { render(e.detail); });
+    window.addEventListener('storage', function (e) { if (e.key === KEY) render(e.newValue); });
+  })();
+</script>
 <script>
   const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
   const nav = document.getElementById('site-nav');

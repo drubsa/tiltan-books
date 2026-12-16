@@ -67,8 +67,9 @@ p { margin: 0 0 1em; }
 .js-menu .site-nav { display: none; }
 .js-menu .site-nav.is-open { display: block; }
 .js-menu .site-nav ul { flex-direction: column; padding-block: 0.5rem; }
-.ec-cart-widget { min-height: 44px; }
-.ecwid-cart .cart-link { display: none; }
+.cart-link { position: relative; }
+.cart-badge { position: absolute; top: 2px; inset-inline-end: 0; min-width: 1.15rem; height: 1.15rem; padding: 0 0.3rem; border-radius: 999px; background: var(--clover-dark); color: #fff; font-size: 0.72rem; line-height: 1.15rem; font-weight: 700; text-align: center; }
+.cart-badge[hidden] { display: none; }
 @media (min-width: 52rem) {
   .brand__logo { width: 104px; }
   .site-nav { order: 0; width: auto; }
