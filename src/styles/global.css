@@ -16,6 +16,11 @@
   --ink: #444444;        /* original nav text */
   --muted: #605e5e;      /* original body text (Wix color_14) */
   --focus: #1f5fbf;
+  --pill: #dce9b0;       /* original index-link pill bg */
+  --pill-blue: #2b689c;
+  --pill-brown: #784622;
+  --btn-teal: #439ba0;   /* original add-to-cart button */
+  --btn-teal-dark: #37858a;
   --radius: 2px;
   --shadow: 0 1px 2px rgba(68, 56, 40, 0.08), 0 6px 16px rgba(68, 56, 40, 0.08);
   --font-head: 'Varela Round', 'Arial Hebrew', Arial, 'Segoe UI', system-ui, sans-serif;
@@ -202,11 +207,13 @@ textarea { min-height: 9rem; resize: vertical; }
 .ecwid-store-host { min-height: 12rem; }
 
 /* Tables / index */
-.tabs { display: flex; flex-wrap: wrap; gap: 2px; margin: 1rem 0 0; padding: 0; list-style: none; border-bottom: 2px solid var(--line); }
+.tabs { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1rem 0 1rem; padding: 0; list-style: none; }
 .tabs[hidden] { display: none; }
-.tab { font: inherit; font-weight: 400; background: none; border: 0; padding: 0.7rem 1.2rem; min-height: 46px; cursor: pointer; border-radius: 0; color: var(--muted); border-bottom: 4px solid transparent; margin-bottom: -2px; }
-.tab[aria-selected='true'] { color: var(--teal); border-bottom-color: var(--teal); background: var(--paper); }
-.tab:hover { color: var(--teal); }
+/* Index controls: light-green pills as on the original /עיונים אזוטריים page */
+.pill, .tab { display: inline-flex; align-items: center; justify-content: center; font: inherit; font-style: italic; background: var(--pill); color: var(--pill-blue); border: 2px solid transparent; border-radius: 999px; padding: 0.55rem 1.6rem; min-height: 46px; cursor: pointer; text-decoration: none; }
+.pill:hover, .tab:hover { background: #d0e09c; color: var(--pill-blue); }
+.pill--brown, .pill--brown:hover { color: var(--pill-brown); }
+.tab[aria-selected='true'] { border-color: var(--pill-blue); }
 .panel { padding-block: 1.25rem; }
 .panel[hidden] { display: none; }
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
@@ -220,7 +227,7 @@ table.index { border-collapse: collapse; width: 100%; min-width: 34rem; font-siz
 .vol-block > summary { cursor: pointer; font-family: var(--font-head); font-weight: 400; font-size: 1.2rem; color: var(--teal); padding: 0.8rem 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); list-style-position: inside; }
 .vol-block[open] > summary { border-end-start-radius: 0; border-end-end-radius: 0; background: var(--sand); }
 .vol-block .table-wrap { border-start-start-radius: 0; border-start-end-radius: 0; border-top: 0; }
-.vol-block__link { display: inline-block; margin: 0.5rem 0 0.75rem; }
+.vol-block__link { margin: 0.75rem 0; }
 
 /* Subject index */
 .pdf-embed { width: 100%; height: 70vh; min-height: 28rem; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; display: none; }
@@ -260,3 +267,17 @@ mark.draft, [data-draft] { background: transparent; color: inherit; }
 .nf ul { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 1.5rem; }
 
 @media print { .site-header, .site-footer, .filters, .search, .btn { display: none !important; } body { background: #fff; } }
+
+/* iyunim page heading: original dark teal */
+.iyunim-page h1 { color: #104249; }
+
+/* Ecwid single-product buttons on book pages (scoped to .buy .ecsp; /cart/ is untouched) */
+.buy .ecsp .form-control__button, .buy .ecsp button.form-control__button, .buy .ecsp .details-product-purchase button, .buy .ecsp .ecsp-btn {
+  background: var(--btn-teal) !important; background-image: none !important; color: #fff !important; border: 2px solid var(--btn-teal) !important;
+  border-radius: 2px !important; font-family: var(--font-body) !important; box-shadow: none !important; min-height: 46px; cursor: pointer;
+}
+.buy .ecsp .form-control__button *, .buy .ecsp .details-product-purchase button * { color: #fff !important; font-family: var(--font-body) !important; fill: #fff !important; }
+.buy .ecsp .form-control__button:hover, .buy .ecsp .details-product-purchase button:hover, .buy .ecsp .ecsp-btn:hover {
+  background: var(--btn-teal-dark) !important; border-color: var(--btn-teal-dark) !important; color: #fff !important;
+}
+.buy .ecsp .form-control__button:focus-visible, .buy .ecsp .details-product-purchase button:focus-visible { outline: 3px solid var(--focus) !important; outline-offset: 3px !important; }

@@ -22,6 +22,14 @@ Anchor: the hand-lettered "תלתן" logo with its four-leaf clover (`src/assets
 
 Contrast is AA throughout (muted on cream ≈ 5.9:1, head on cream ≈ 6.3:1, teal on cream ≈ 10:1, white on teal ≈ 11:1). The `035244_*~mv2.png` 200×200 tiles in the original audit are translucent pink/teal overlays, not the flat cream page background, so no texture is used.
 
+### Added: original buttons / pills
+| Token | Value | Use |
+|---|---|---|
+| `--btn-teal` / `--btn-teal-dark` | `#439ba0` / `#37858a` (hover, derived) | Ecwid add-to-cart / buy buttons on book pages (`.buy .ecsp`), white text, 2px radius, Varela Round. White on #439ba0 is ≈3.4:1 (original colour kept; below AA for normal text). |
+| `--pill` | `#dce9b0` | light-green pill bg (iyunim index tabs and volume links), 999px radius, italic |
+| `--pill-blue` / `--pill-brown` | `#2b689c` / `#784622` | pill text (blue ≈4.6:1, brown ≈6:1 on pill) |
+| h1 on /iyunim/ | `#104249` | page heading |
+
 ## Fonts (self-hosted via @fontsource, Hebrew + Latin subsets)
 - Headings and body/UI: **Varela Round** 400 (the original's inline `font-family: varela round`), one weight only — headings are not synthesised bold.
 - Fallback: Arial Hebrew / Arial / Segoe UI / system-ui.

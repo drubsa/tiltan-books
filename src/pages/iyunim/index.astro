@@ -12,7 +12,7 @@ const crumbs = [{ name: t('nav.home'), path: '/' }, { name: t('nav.iyunim'), pat
 <Base title={t('iyunim.title')} description={t('iyunim.description')} path="/iyunim/" jsonLd={[breadcrumbLd(crumbs)]}>
   <div class="wrap">
     <Breadcrumbs items={[{ name: t('nav.home'), href: '/' }, { name: t('nav.iyunim') }]} />
-    <div class="page-head prose">
+    <div class="page-head prose iyunim-page">
       <h1>{t('iyunim.h1')}</h1>
       <p class="lead">{t('iyunim.p1')}</p>
       <p>{t('iyunim.p2')}</p>
@@ -71,7 +71,7 @@ const crumbs = [{ name: t('nav.home'), path: '/' }, { name: t('nav.iyunim'), pat
                   </tbody>
                 </table>
               </div>
-              <a class="vol-block__link" href={bookPath(b)}>{t('common.viewBook')}: {b.title} ←</a>
+              <a class="pill pill--brown vol-block__link" href={bookPath(b)}>{t('common.viewBook')}: {b.title} ←</a>
             </details>
           );
         })}
