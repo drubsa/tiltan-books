@@ -63,11 +63,11 @@ const crumbs = [{ name: t('nav.home'), path: '/' }, { name: t('nav.iyunim'), pat
             <details class="vol-block" id={`vol-${v.n}`} open={v.n === 1}>
               <summary>{t('iyunim.volumeLabel', { n: v.n })} · {t('iyunim.lecturesCount', { n: v.lectures.length })}</summary>
               <div class="table-wrap">
-                <table class="index">
+                <table class="index" role="table">
                   <caption class="visually-hidden">{b.title}</caption>
-                  <thead><tr><th scope="col">{t('iyunim.colTitle')}</th><th scope="col" class="num">{t('iyunim.colDate')}</th><th scope="col">{t('iyunim.colPlace')}</th><th scope="col" class="num">{t('iyunim.colGa')}</th></tr></thead>
-                  <tbody>
-                    {v.lectures.map((l) => <tr data-row><td>{l.title}</td><td class="num"><time datetime={l.iso}>{l.date}</time></td><td>{l.place}</td><td class="num">{l.ga}</td></tr>)}
+                  <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">{t('iyunim.colTitle')}</th><th scope="col" role="columnheader" class="num">{t('iyunim.colDate')}</th><th scope="col" role="columnheader">{t('iyunim.colPlace')}</th><th scope="col" role="columnheader" class="num">{t('iyunim.colGa')}</th></tr></thead>
+                  <tbody role="rowgroup">
+                    {v.lectures.map((l) => <tr data-row role="row"><td class="t" role="cell">{l.title}</td><td class="num" role="cell"><time datetime={l.iso}>{l.date}</time></td><td role="cell">{l.place}</td><td class="num ga" role="cell">{l.ga}</td></tr>)}
                   </tbody>
                 </table>
               </div>
@@ -80,15 +80,15 @@ const crumbs = [{ name: t('nav.home'), path: '/' }, { name: t('nav.iyunim'), pat
       <div class="panel" id="panel-date" role="tabpanel" aria-labelledby="tab-date" tabindex="0">
         <h3 class="no-tabs-heading">{t('iyunim.tabByDate')}</h3>
         <div class="table-wrap">
-          <table class="index">
+          <table class="index" role="table">
             <caption class="visually-hidden">{t('iyunim.tabByDate')}</caption>
-            <thead><tr><th scope="col" class="num">{t('iyunim.colDate')}</th><th scope="col">{t('iyunim.colTitle')}</th><th scope="col">{t('iyunim.colPlace')}</th><th scope="col" class="num">{t('iyunim.colGa')}</th><th scope="col" class="num">{t('iyunim.colVolume')}</th></tr></thead>
-            <tbody>
+            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" class="num">{t('iyunim.colDate')}</th><th scope="col" role="columnheader">{t('iyunim.colTitle')}</th><th scope="col" role="columnheader">{t('iyunim.colPlace')}</th><th scope="col" role="columnheader" class="num">{t('iyunim.colGa')}</th><th scope="col" role="columnheader" class="num">{t('iyunim.colVolume')}</th></tr></thead>
+            <tbody role="rowgroup">
               {iyunim.byDate.map((l) => (
-                <tr data-row>
-                  <td class="num"><time datetime={l.iso}>{l.date}</time></td><td>{l.title}</td><td>{l.place}</td>
-                  <td class="num">{l.ga}</td>
-                  <td class="num"><a href={bookPath(bookOfVolume(l.volume))}>{l.volume}</a></td>
+                <tr data-row role="row">
+                  <td class="num" role="cell"><time datetime={l.iso}>{l.date}</time></td><td class="t" role="cell">{l.title}</td><td role="cell">{l.place}</td>
+                  <td class="num ga" role="cell">{l.ga}</td>
+                  <td class="num volno" role="cell" data-label={t('iyunim.colVolume')}><a href={bookPath(bookOfVolume(l.volume))}>{l.volume}</a></td>
                 </tr>
               ))}
             </tbody>
