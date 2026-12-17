@@ -1,41 +1,33 @@
 ---
-// Ecwid single-product widget keyed by the numeric Ecwid product id. The Ecwid script itself is
-// loaded asynchronously by the layout (ecwid="product"). The fallback link is always present.
+// Native add-to-cart (client-side cart in localStorage; see src/scripts/cart.ts).
 import { useTranslations } from '../i18n';
-import { ecwidFallbackUrl, priceFmt, type Book } from '../lib/books';
+import type { Book } from '../lib/books';
+import { SITE } from '../config';
 interface Props { book: Book }
 const { book } = Astro.props;
 const t = useTranslations();
-const fallback = ecwidFallbackUrl(book);
 ---
 <section class="buy" id="buy" aria-labelledby="buy-h" data-buy>
   <h2 id="buy-h">{t('book.buy')}</h2>
-  <div class="ecsp ecsp-SingleProduct-v2" itemscope itemtype="http://schema.org/Product" data-single-product-id={book.ecwidId}>
-    <div class="ecsp-title" itemprop="name" content={book.title} style="display:none"></div>
-    <div customprop="price" itemprop="offers" itemscope itemtype="http://schema.org/Offer">
-      <meta itemprop="priceCurrency" content="ILS" />
-      <span itemprop="price" content={book.price.toFixed(2)}>{priceFmt(book.price)} ₪</span>
-    </div>
-    <div customprop="options"></div>
-    <div customprop="addtobag"></div>
-  </div>
-  <p class="buy__status" data-buy-status>{t('book.buyLoading')}</p>
-  <p class="buy__fallback">
-    <a href={fallback} rel="noopener" data-buy-fallback>{t('book.buyFallback')}</a>
-  </p>
-  <noscript><p class="note">{t('book.buyFallbackNoJs')}: <a href={fallback} rel="noopener">{book.title}</a></p></noscript>
+  <button type="button" class="btn-buy" data-add-to-cart={book.id} disabled>{t('book.addToCart')}</button>
+  <p class="buy__feedback" role="status" aria-live="polite" data-buy-feedback></p>
+  <noscript><p class="note">{t('book.buyNoJs')} <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p></noscript>
 </section>
 <script>
+  import { add, getCart } from '../scripts/cart';
   const box = document.querySelector<HTMLElement>('[data-buy]');
-  const status = box?.querySelector<HTMLElement>('[data-buy-status]');
-  const done = () => { if (status) status.hidden = true; };
-  const failed = () => { box?.classList.add('is-failed'); if (status) status.hidden = true; };
-  document.addEventListener('ecwid:loaded', () => {
-    // Ecwid renders asynchronously; if nothing appeared after a few seconds, emphasise the fallback link.
-    const check = () => (box?.querySelector('.ecsp-SingleProduct-v2 button, .ecsp-SingleProduct-v2 .ecsp-btn, .ecsp-SingleProduct-v2 [class*="button"]') ? done() : null);
-    const mo = new MutationObserver(() => { if (check() === undefined) mo.disconnect(); });
-    mo.observe(box!, { childList: true, subtree: true });
-    setTimeout(() => { if (status && !status.hidden) failed(); mo.disconnect(); }, 8000);
-  });
-  document.addEventListener('ecwid:failed', failed);
+  const btn = box?.querySelector<HTMLButtonElement>('[data-add-to-cart]');
+  const fb = box?.querySelector<HTMLElement>('[data-buy-feedback]');
+  if (box && btn && fb) {
+    btn.disabled = false;
+    const tpl = document.querySelector<HTMLTemplateElement>('#buy-feedback-tpl');
+    btn.addEventListener('click', () => {
+      add(btn.dataset.addToCart!);
+      const n = getCart().find((l) => l.id === btn.dataset.addToCart)?.qty ?? 1;
+      fb.replaceChildren(tpl ? tpl.content.cloneNode(true) : document.createTextNode('נוסף לסל ✓'));
+      const q = fb.querySelector('[data-qty]');
+      if (q) q.textContent = n > 1 ? ` (${n} בסל)` : '';
+    });
+  }
 </script>
+<template id="buy-feedback-tpl"><strong>{t('book.added')}</strong><span data-qty></span> <a href="/cart/">{t('book.toCart')}</a></template>

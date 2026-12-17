@@ -1,18 +1,109 @@
 ---
+import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { useTranslations } from '../i18n';
+import he from '../i18n/he.json';
 import { SITE } from '../config';
+import { books, coverOf, bookPath } from '../lib/books';
 const t = useTranslations();
-const fallback = `https://store${SITE.ecwidStoreId}.company.site/`;
+// Build-time catalog for the client cart (display only; the server re-prices every order).
+const catalog: Record<string, { title: string; price: number; href: string; thumb: string }> = {};
+for (const b of books) {
+  const img = await getImage({ src: coverOf(b), width: 120, format: 'webp', quality: 80 });
+  catalog[b.id] = { title: b.title, price: b.price, href: bookPath(b), thumb: img.src };
+}
+const config = { catalog, shipping: SITE.shippingIls, contact: { email: SITE.email, phone: SITE.phone }, msg: he.cart };
+const fields = [
+  { id: 'email', label: t('cart.email'), type: 'email', ac: 'email', req: true, err: t('cart.errEmail'), dir: 'ltr' },
+  { id: 'name', label: t('cart.name'), type: 'text', ac: 'name', req: true, err: t('cart.errName') },
+  { id: 'phone', label: t('cart.phone'), type: 'tel', ac: 'tel', req: false, dir: 'ltr' },
+  { id: 'address', label: t('cart.address'), type: 'text', ac: 'street-address', req: true, err: t('cart.errAddress') },
+  { id: 'city', label: t('cart.city'), type: 'text', ac: 'address-level2', req: true, err: t('cart.errCity') },
+  { id: 'zip', label: t('cart.zip'), type: 'text', ac: 'postal-code', req: false, dir: 'ltr', inputmode: 'numeric' },
+];
+const pays = [
+  { id: 'paypal', label: t('cart.payPaypal'), hint: t('cart.payPaypalHint') },
+  { id: 'bank_transfer', label: t('cart.payBank'), hint: t('cart.payBankHint') },
+  { id: 'other', label: t('cart.payOther'), hint: t('cart.payOtherHint') },
+];
 ---
-<Base title={t('cart.title')} description={t('cart.description')} path="/cart/" ecwid="store" noindex>
-  <div class="wrap">
+<Base title={t('cart.title')} description={t('cart.description')} path="/cart/" noindex>
+  <div class="wrap checkout-page">
     <Breadcrumbs items={[{ name: t('nav.home'), href: '/' }, { name: t('nav.cart') }]} />
-    <div class="page-head"><h1>{t('cart.h1')}</h1><p class="lead">{t('cart.lead')}</p></div>
-    <!-- Ecwid storefront container: hosts the cart + checkout pages (#!/~/cart). -->
-    <div id="my-store-12986297" class="ecwid-store-host"></div>
-    <noscript><p class="note">{t('cart.noscript')} <a href={fallback}>{t('cart.fallback')}</a></p></noscript>
-    <p class="small"><a href={fallback} rel="noopener">{t('cart.fallback')}</a></p>
+    <div class="page-head"><h1 id="cart-h1" tabindex="-1">{t('cart.h1')}</h1></div>
+    <noscript><p class="note">{t('cart.noscript')} <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p></noscript>
+    <p class="visually-hidden" role="status" aria-live="polite" data-sr-status></p>
+
+    <section class="cart-empty" data-empty hidden>
+      <h2>{t('cart.empty')}</h2>
+      <p>{t('cart.emptyText')}</p>
+      <p><a class="btn" href="/books/">{t('cart.toBooks')}</a></p>
+    </section>
+
+    <section class="cart-done" data-done hidden aria-labelledby="done-h">
+      <h2 id="done-h" tabindex="-1">{t('cart.okH')}</h2>
+      <p class="cart-done__num">{t('cart.orderNumber')}: <strong data-done-number></strong></p>
+      <p data-done-text></p>
+      <p><a class="btn btn--ghost" href="/books/">{t('cart.okBack')}</a></p>
+    </section>
+
+    <div class="checkout" data-main hidden>
+      <p class="lead checkout__lead">{t('cart.lead')}</p>
+      <section class="checkout__items" aria-labelledby="items-h">
+        <h2 id="items-h">{t('cart.itemsH')}</h2>
+        <ul class="cart-lines" data-lines></ul>
+      </section>
+
+      <aside class="checkout__summary" aria-labelledby="sum-h">
+        <h2 id="sum-h">{t('cart.summaryH')}</h2>
+        <dl class="sum">
+          <div><dt>{t('cart.subtotal')}</dt><dd data-subtotal></dd></div>
+          <div><dt>{t('cart.shipping')}</dt><dd data-shipping></dd></div>
+          <div class="sum__total"><dt>{t('cart.total')}</dt><dd data-total></dd></div>
+        </dl>
+        <p class="small">{t('cart.shipNote')}</p>
+      </aside>
+
+      <form class="checkout__form" data-form novalidate autocomplete="on">
+        <h2>{t('cart.detailsH')}</h2>
+        <p class="small">{t('cart.requiredNote')}</p>
+        <p class="form-error" role="alert" data-form-error hidden></p>
+        {fields.map((f) => (
+          <div class="field">
+            <label for={`f-${f.id}`}>{f.label} {f.req ? <span class="req" aria-hidden="true">*</span> : <span class="opt">{t('cart.optional')}</span>}</label>
+            <input id={`f-${f.id}`} name={f.id} type={f.type} autocomplete={f.ac} required={f.req} aria-required={f.req ? 'true' : undefined} dir={f.dir} inputmode={f.inputmode} maxlength={f.id === 'address' ? 160 : 120} aria-describedby={`e-${f.id}`} data-field />
+            <p class="field-error" id={`e-${f.id}`} data-error={f.id} hidden>{f.err}</p>
+          </div>
+        ))}
+        <div class="field">
+          <label for="f-notes">{t('cart.notes')} <span class="opt">{t('cart.optional')}</span></label>
+          <textarea id="f-notes" name="notes" rows="3" maxlength="500" autocomplete="off"></textarea>
+        </div>
+        <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" data-hp /></label></div>
+
+        <fieldset class="pay">
+          <legend>{t('cart.payH')}</legend>
+          {pays.map((p, i) => (
+            <div class="pay__opt">
+              <label class="pay__label"><input type="radio" name="pay" value={p.id} checked={i === 0} data-pay /><span><strong>{p.label}</strong><small>{p.hint}</small></span></label>
+              <div class="pay__panel" data-panel={p.id} hidden={i !== 0}>
+                {p.id === 'paypal' ? (
+                  <>
+                    <p class="note" data-paypal-note hidden></p>
+                    <div id="paypal-buttons" data-paypal-buttons></div>
+                  </>
+                ) : (
+                  <button type="button" class="btn-buy" data-submit-manual={p.id}>{p.id === 'bank_transfer' ? t('cart.placeBank') : t('cart.placeOther')}</button>
+                )}
+              </div>
+            </div>
+          ))}
+        </fieldset>
+        <p class="form-error" role="alert" data-submit-error hidden></p>
+      </form>
+    </div>
   </div>
+  <script id="cart-config" type="application/json" set:html={JSON.stringify(config).replace(/</g, '\\u003c')} />
+  <script>import '../scripts/checkout';</script>
 </Base>

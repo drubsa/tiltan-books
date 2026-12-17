@@ -4,6 +4,5 @@ export const SITE = {
   email: 'Tiltanbooks@gmail.com',
   phone: '050-5622386',
   phoneIntl: '+972505622386',
-  ecwidStoreId: '12986297',
-  ecwidDataDate: '2026-12-16',
+  shippingIls: 20, // flat shipping to Israel per order (mirrored server-side in api/_lib/catalog.js)
 };

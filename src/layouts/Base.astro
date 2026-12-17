@@ -16,15 +16,13 @@ interface Props {
   ogType?: 'website' | 'book' | 'article';
   jsonLd?: Record<string, unknown>[];
   noindex?: boolean;
-  ecwid?: 'product' | 'store';
   lang?: Locale;
 }
-const { title, description, path, image, imageAlt, ogType = 'website', jsonLd = [], noindex = false, ecwid, lang = defaultLocale } = Astro.props;
+const { title, description, path, image, imageAlt, ogType = 'website', jsonLd = [], noindex = false, lang = defaultLocale } = Astro.props;
 const t = useTranslations(lang);
 const canonical = new URL(path ?? Astro.url.pathname, SITE.url).href;
 const ogImage = new URL(image ?? '/og-default.png', SITE.url).href;
 const current = path ?? Astro.url.pathname;
-const ecwidSrc = `https://app.ecwid.com/script.js?${SITE.ecwidStoreId}&data_platform=code&data_date=${SITE.ecwidDataDate}`;
 ---
 <!doctype html>
 <html lang={lang} dir={dirOf[lang]}>
@@ -58,44 +56,10 @@ const ecwidSrc = `https://app.ecwid.com/script.js?${SITE.ecwidStoreId}&data_plat
   </head>
   <body>
     <a class="skip" href="#main">{t('site.skip')}</a>
-    <Header current={current} ecwid={!!ecwid} />
+    <Header current={current} />
     <main id="main" tabindex="-1">
       <slot />
     </main>
     <Footer />
-    {ecwid && (
-      <script is:inline define:vars={{ ecwidSrc, mode: ecwid }}>
-        // Ecwid is loaded only on pages that need it, asynchronously, after the page has loaded.
-        (function () {
-          function boot() {
-            var s = document.createElement('script');
-            s.src = ecwidSrc; s.async = true; s.charset = 'utf-8';
-            s.onload = function () {
-              try {
-                if (window.Ecwid && Ecwid.OnAPILoaded) {
-                  var setCount = function (n) {
-                    n = parseInt(n, 10); if (!(n >= 0)) n = 0;
-                    try { localStorage.setItem('tiltan-cart-count', String(n)); } catch (e) {}
-                    document.dispatchEvent(new CustomEvent('tiltan:cart-count', { detail: n }));
-                  };
-                  Ecwid.OnAPILoaded.add(function () {
-                    try {
-                      if (Ecwid.OnCartChanged) Ecwid.OnCartChanged.add(function (cart) { if (cart) setCount(cart.productsQuantity); });
-                      if (Ecwid.Cart && Ecwid.Cart.get) Ecwid.Cart.get(function (cart) { if (cart) setCount(cart.productsQuantity); });
-                    } catch (e) {}
-                  });
-                }
-                if (mode === 'product' && typeof xProduct === 'function') xProduct();
-                if (mode === 'store' && typeof xProductBrowser === 'function') xProductBrowser('categoriesPerRow=3', 'views=grid(20,3) list(60) table(60)', 'categoryView=grid', 'searchView=list', 'id=my-store-12986297');
-                document.dispatchEvent(new CustomEvent('ecwid:loaded'));
-              } catch (e) { document.dispatchEvent(new CustomEvent('ecwid:failed')); }
-            };
-            s.onerror = function () { document.dispatchEvent(new CustomEvent('ecwid:failed')); };
-            document.head.appendChild(s);
-          }
-          if (document.readyState === 'complete') boot(); else window.addEventListener('load', boot);
-        })();
-      </script>
-    )}
   </body>
 </html>

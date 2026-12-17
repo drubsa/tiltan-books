@@ -48,4 +48,3 @@ export function related(b: Book, max = 4): Book[] {
 }
 export const bookPath = (b: Book) => `/books/${b.slug}/`;
 export const priceFmt = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2));
-export const ecwidFallbackUrl = (b: Book) => b.ecwidUrl ?? b.oldUrl;
