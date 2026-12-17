@@ -11,7 +11,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/ידע-האדם-כבסיס-לתורת-החינוך-p98975730/",
+      "destination": "/books/knowledge-of-man-education/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%99%D7%93%D7%A2-%D7%94%D7%90%D7%93%D7%9D-%D7%9B%D7%91%D7%A1%D7%99%D7%A1-%D7%9C%D7%AA%D7%95%D7%A8%D7%AA-%D7%94%D7%97%D7%99%D7%A0%D7%95%D7%9A-p98975730",
+      "destination": "/books/knowledge-of-man-education/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%99%D7%93%D7%A2-%D7%94%D7%90%D7%93%D7%9D-%D7%9B%D7%91%D7%A1%D7%99%D7%A1-%D7%9C%D7%AA%D7%95%D7%A8%D7%AA-%D7%94%D7%97%D7%99%D7%A0%D7%95%D7%9A-p98975730/",
       "destination": "/books/knowledge-of-man-education/",
       "permanent": true
     },
@@ -21,7 +31,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/יסודות-ההוראה-והחינוך-בבית-ספר-ולדורף-p99304458/",
+      "destination": "/books/waldorf-teaching-foundations/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%99%D7%A1%D7%95%D7%93%D7%95%D7%AA-%D7%94%D7%94%D7%95%D7%A8%D7%90%D7%94-%D7%95%D7%94%D7%97%D7%99%D7%A0%D7%95%D7%9A-%D7%91%D7%91%D7%99%D7%AA-%D7%A1%D7%A4%D7%A8-%D7%95%D7%9C%D7%93%D7%95%D7%A8%D7%A3-p99304458",
+      "destination": "/books/waldorf-teaching-foundations/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%99%D7%A1%D7%95%D7%93%D7%95%D7%AA-%D7%94%D7%94%D7%95%D7%A8%D7%90%D7%94-%D7%95%D7%94%D7%97%D7%99%D7%A0%D7%95%D7%9A-%D7%91%D7%91%D7%99%D7%AA-%D7%A1%D7%A4%D7%A8-%D7%95%D7%9C%D7%93%D7%95%D7%A8%D7%A3-p99304458/",
       "destination": "/books/waldorf-teaching-foundations/",
       "permanent": true
     },
@@ -31,7 +51,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/החינוך-המרפא-p99315064/",
+      "destination": "/books/healing-education/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%94%D7%97%D7%99%D7%A0%D7%95%D7%9A-%D7%94%D7%9E%D7%A8%D7%A4%D7%90-p99315064",
+      "destination": "/books/healing-education/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%94%D7%97%D7%99%D7%A0%D7%95%D7%9A-%D7%94%D7%9E%D7%A8%D7%A4%D7%90-p99315064/",
       "destination": "/books/healing-education/",
       "permanent": true
     },
@@ -41,7 +71,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/הלכה-ומעשה-בחינוך-ולדורף-p99406823/",
+      "destination": "/books/waldorf-practice/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%94%D7%9C%D7%9B%D7%94-%D7%95%D7%9E%D7%A2%D7%A9%D7%94-%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%9A-%D7%95%D7%9C%D7%93%D7%95%D7%A8%D7%A3-p99406823",
+      "destination": "/books/waldorf-practice/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%94%D7%9C%D7%9B%D7%94-%D7%95%D7%9E%D7%A2%D7%A9%D7%94-%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%9A-%D7%95%D7%9C%D7%93%D7%95%D7%A8%D7%A3-p99406823/",
       "destination": "/books/waldorf-practice/",
       "permanent": true
     },
@@ -51,7 +91,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/ולדורף-הגישה-האנתרופוסופית-לחינוך-p100305838/",
+      "destination": "/books/waldorf-booklet/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%95%D7%9C%D7%93%D7%95%D7%A8%D7%A3-%D7%94%D7%92%D7%99%D7%A9%D7%94-%D7%94%D7%90%D7%A0%D7%AA%D7%A8%D7%95%D7%A4%D7%95%D7%A1%D7%95%D7%A4%D7%99%D7%AA-%D7%9C%D7%97%D7%99%D7%A0%D7%95%D7%9A-p100305838",
+      "destination": "/books/waldorf-booklet/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%95%D7%9C%D7%93%D7%95%D7%A8%D7%A3-%D7%94%D7%92%D7%99%D7%A9%D7%94-%D7%94%D7%90%D7%A0%D7%AA%D7%A8%D7%95%D7%A4%D7%95%D7%A1%D7%95%D7%A4%D7%99%D7%AA-%D7%9C%D7%97%D7%99%D7%A0%D7%95%D7%9A-p100305838/",
       "destination": "/books/waldorf-booklet/",
       "permanent": true
     },
@@ -61,7 +111,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/דבורים-p98885450/",
+      "destination": "/books/bees/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%93%D7%91%D7%95%D7%A8%D7%99%D7%9D-p98885450",
+      "destination": "/books/bees/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%93%D7%91%D7%95%D7%A8%D7%99%D7%9D-p98885450/",
       "destination": "/books/bees/",
       "permanent": true
     },
@@ -71,7 +131,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/מדעי-הטבע-פיסיקה-חלק-א-p99269603/",
+      "destination": "/books/physics-part-1/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%9E%D7%93%D7%A2%D7%99-%D7%94%D7%98%D7%91%D7%A2-%D7%A4%D7%99%D7%A1%D7%99%D7%A7%D7%94-%D7%97%D7%9C%D7%A7-%D7%90-p99269603",
+      "destination": "/books/physics-part-1/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%9E%D7%93%D7%A2%D7%99-%D7%94%D7%98%D7%91%D7%A2-%D7%A4%D7%99%D7%A1%D7%99%D7%A7%D7%94-%D7%97%D7%9C%D7%A7-%D7%90-p99269603/",
       "destination": "/books/physics-part-1/",
       "permanent": true
     },
@@ -81,7 +151,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/קוי-יסוד-להרחבת-אמנות-הרפואה-p99308880/",
+      "destination": "/books/extending-medical-art/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%A7%D7%95%D7%99-%D7%99%D7%A1%D7%95%D7%93-%D7%9C%D7%94%D7%A8%D7%97%D7%91%D7%AA-%D7%90%D7%9E%D7%A0%D7%95%D7%AA-%D7%94%D7%A8%D7%A4%D7%95%D7%90%D7%94-p99308880",
+      "destination": "/books/extending-medical-art/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%A7%D7%95%D7%99-%D7%99%D7%A1%D7%95%D7%93-%D7%9C%D7%94%D7%A8%D7%97%D7%91%D7%AA-%D7%90%D7%9E%D7%A0%D7%95%D7%AA-%D7%94%D7%A8%D7%A4%D7%95%D7%90%D7%94-p99308880/",
       "destination": "/books/extending-medical-art/",
       "permanent": true
     },
@@ -91,7 +171,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/מדע-הרוח-והרפואה-p99425508/",
+      "destination": "/books/spiritual-science-and-medicine/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%9E%D7%93%D7%A2-%D7%94%D7%A8%D7%95%D7%97-%D7%95%D7%94%D7%A8%D7%A4%D7%95%D7%90%D7%94-p99425508",
+      "destination": "/books/spiritual-science-and-medicine/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%9E%D7%93%D7%A2-%D7%94%D7%A8%D7%95%D7%97-%D7%95%D7%94%D7%A8%D7%A4%D7%95%D7%90%D7%94-p99425508/",
       "destination": "/books/spiritual-science-and-medicine/",
       "permanent": true
     },
@@ -101,7 +191,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/מדעי-הטבע-פיסיקה-חלק-ב-p109028248/",
+      "destination": "/books/physics-part-2/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%9E%D7%93%D7%A2%D7%99-%D7%94%D7%98%D7%91%D7%A2-%D7%A4%D7%99%D7%A1%D7%99%D7%A7%D7%94-%D7%97%D7%9C%D7%A7-%D7%91-p109028248",
+      "destination": "/books/physics-part-2/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%9E%D7%93%D7%A2%D7%99-%D7%94%D7%98%D7%91%D7%A2-%D7%A4%D7%99%D7%A1%D7%99%D7%A7%D7%94-%D7%97%D7%9C%D7%A7-%D7%91-p109028248/",
       "destination": "/books/physics-part-2/",
       "permanent": true
     },
@@ -111,7 +211,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/על-תזונה-ובריאות-p654538942/",
+      "destination": "/books/nutrition-and-health/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%A2%D7%9C-%D7%AA%D7%96%D7%95%D7%A0%D7%94-%D7%95%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA-p654538942",
+      "destination": "/books/nutrition-and-health/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%A2%D7%9C-%D7%AA%D7%96%D7%95%D7%A0%D7%94-%D7%95%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA-p654538942/",
       "destination": "/books/nutrition-and-health/",
       "permanent": true
     },
@@ -121,7 +231,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/האפוקליפסה-p98882747/",
+      "destination": "/books/apocalypse/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%94%D7%90%D7%A4%D7%95%D7%A7%D7%9C%D7%99%D7%A4%D7%A1%D7%94-p98882747",
+      "destination": "/books/apocalypse/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%94%D7%90%D7%A4%D7%95%D7%A7%D7%9C%D7%99%D7%A4%D7%A1%D7%94-p98882747/",
       "destination": "/books/apocalypse/",
       "permanent": true
     },
@@ -131,7 +251,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/מישוע-לכריסטוס-p98885476/",
+      "destination": "/books/jesus-to-christ/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%9E%D7%99%D7%A9%D7%95%D7%A2-%D7%9C%D7%9B%D7%A8%D7%99%D7%A1%D7%98%D7%95%D7%A1-p98885476",
+      "destination": "/books/jesus-to-christ/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%9E%D7%99%D7%A9%D7%95%D7%A2-%D7%9C%D7%9B%D7%A8%D7%99%D7%A1%D7%98%D7%95%D7%A1-p98885476/",
       "destination": "/books/jesus-to-christ/",
       "permanent": true
     },
@@ -141,7 +271,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/פיסיולוגיה-אוקולטית-p98885996/",
+      "destination": "/books/occult-physiology/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%A4%D7%99%D7%A1%D7%99%D7%95%D7%9C%D7%95%D7%92%D7%99%D7%94-%D7%90%D7%95%D7%A7%D7%95%D7%9C%D7%98%D7%99%D7%AA-p98885996",
+      "destination": "/books/occult-physiology/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%A4%D7%99%D7%A1%D7%99%D7%95%D7%9C%D7%95%D7%92%D7%99%D7%94-%D7%90%D7%95%D7%A7%D7%95%D7%9C%D7%98%D7%99%D7%AA-p98885996/",
       "destination": "/books/occult-physiology/",
       "permanent": true
     },
@@ -151,7 +291,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/פעולתן-של-ישויות-רוחיות-אל-האדם-p98888012/",
+      "destination": "/books/spiritual-beings-and-man/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%A4%D7%A2%D7%95%D7%9C%D7%AA%D7%9F-%D7%A9%D7%9C-%D7%99%D7%A9%D7%95%D7%99%D7%95%D7%AA-%D7%A8%D7%95%D7%97%D7%99%D7%95%D7%AA-%D7%90%D7%9C-%D7%94%D7%90%D7%93%D7%9D-p98888012",
+      "destination": "/books/spiritual-beings-and-man/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%A4%D7%A2%D7%95%D7%9C%D7%AA%D7%9F-%D7%A9%D7%9C-%D7%99%D7%A9%D7%95%D7%99%D7%95%D7%AA-%D7%A8%D7%95%D7%97%D7%99%D7%95%D7%AA-%D7%90%D7%9C-%D7%94%D7%90%D7%93%D7%9D-p98888012/",
       "destination": "/books/spiritual-beings-and-man/",
       "permanent": true
     },
@@ -161,7 +311,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/הכריסטיאניות-כעובדה-מיסטית-p98888018/",
+      "destination": "/books/christianity-as-mystical-fact/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%94%D7%9B%D7%A8%D7%99%D7%A1%D7%98%D7%99%D7%90%D7%A0%D7%99%D7%95%D7%AA-%D7%9B%D7%A2%D7%95%D7%91%D7%93%D7%94-%D7%9E%D7%99%D7%A1%D7%98%D7%99%D7%AA-p98888018",
+      "destination": "/books/christianity-as-mystical-fact/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%94%D7%9B%D7%A8%D7%99%D7%A1%D7%98%D7%99%D7%90%D7%A0%D7%99%D7%95%D7%AA-%D7%9B%D7%A2%D7%95%D7%91%D7%93%D7%94-%D7%9E%D7%99%D7%A1%D7%98%D7%99%D7%AA-p98888018/",
       "destination": "/books/christianity-as-mystical-fact/",
       "permanent": true
     },
@@ -171,7 +331,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/האבולוציה-מנקודת-המבט-של-הממשויות-p98888023/",
+      "destination": "/books/evolution-realities/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%94%D7%90%D7%91%D7%95%D7%9C%D7%95%D7%A6%D7%99%D7%94-%D7%9E%D7%A0%D7%A7%D7%95%D7%93%D7%AA-%D7%94%D7%9E%D7%91%D7%98-%D7%A9%D7%9C-%D7%94%D7%9E%D7%9E%D7%A9%D7%95%D7%99%D7%95%D7%AA-p98888023",
+      "destination": "/books/evolution-realities/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%94%D7%90%D7%91%D7%95%D7%9C%D7%95%D7%A6%D7%99%D7%94-%D7%9E%D7%A0%D7%A7%D7%95%D7%93%D7%AA-%D7%94%D7%9E%D7%91%D7%98-%D7%A9%D7%9C-%D7%94%D7%9E%D7%9E%D7%A9%D7%95%D7%99%D7%95%D7%AA-p98888023/",
       "destination": "/books/evolution-realities/",
       "permanent": true
     },
@@ -181,7 +351,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/עיצוב-גורל-וחיים-לאחר-המוות-p99404487/",
+      "destination": "/books/shaping-destiny-after-death/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%A2%D7%99%D7%A6%D7%95%D7%91-%D7%92%D7%95%D7%A8%D7%9C-%D7%95%D7%97%D7%99%D7%99%D7%9D-%D7%9C%D7%90%D7%97%D7%A8-%D7%94%D7%9E%D7%95%D7%95%D7%AA-p99404487",
+      "destination": "/books/shaping-destiny-after-death/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%A2%D7%99%D7%A6%D7%95%D7%91-%D7%92%D7%95%D7%A8%D7%9C-%D7%95%D7%97%D7%99%D7%99%D7%9D-%D7%9C%D7%90%D7%97%D7%A8-%D7%94%D7%9E%D7%95%D7%95%D7%AA-p99404487/",
       "destination": "/books/shaping-destiny-after-death/",
       "permanent": true
     },
@@ -191,7 +371,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/דרך-להכרה-עצמית-של-האדם-סף-עולם-הרוח-p99404529/",
+      "destination": "/books/path-to-self-knowledge-threshold/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%93%D7%A8%D7%9A-%D7%9C%D7%94%D7%9B%D7%A8%D7%94-%D7%A2%D7%A6%D7%9E%D7%99%D7%AA-%D7%A9%D7%9C-%D7%94%D7%90%D7%93%D7%9D-%D7%A1%D7%A3-%D7%A2%D7%95%D7%9C%D7%9D-%D7%94%D7%A8%D7%95%D7%97-p99404529",
+      "destination": "/books/path-to-self-knowledge-threshold/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%93%D7%A8%D7%9A-%D7%9C%D7%94%D7%9B%D7%A8%D7%94-%D7%A2%D7%A6%D7%9E%D7%99%D7%AA-%D7%A9%D7%9C-%D7%94%D7%90%D7%93%D7%9D-%D7%A1%D7%A3-%D7%A2%D7%95%D7%9C%D7%9D-%D7%94%D7%A8%D7%95%D7%97-p99404529/",
       "destination": "/books/path-to-self-knowledge-threshold/",
       "permanent": true
     },
@@ -201,7 +391,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/האל-שאתנו-הופעת-הכריסטוס-בספרה-האתרית-p99406959/",
+      "destination": "/books/the-god-among-us/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%94%D7%90%D7%9C-%D7%A9%D7%90%D7%AA%D7%A0%D7%95-%D7%94%D7%95%D7%A4%D7%A2%D7%AA-%D7%94%D7%9B%D7%A8%D7%99%D7%A1%D7%98%D7%95%D7%A1-%D7%91%D7%A1%D7%A4%D7%A8%D7%94-%D7%94%D7%90%D7%AA%D7%A8%D7%99%D7%AA-p99406959",
+      "destination": "/books/the-god-among-us/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%94%D7%90%D7%9C-%D7%A9%D7%90%D7%AA%D7%A0%D7%95-%D7%94%D7%95%D7%A4%D7%A2%D7%AA-%D7%94%D7%9B%D7%A8%D7%99%D7%A1%D7%98%D7%95%D7%A1-%D7%91%D7%A1%D7%A4%D7%A8%D7%94-%D7%94%D7%90%D7%AA%D7%A8%D7%99%D7%AA-p99406959/",
       "destination": "/books/the-god-among-us/",
       "permanent": true
     },
@@ -211,7 +411,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/האדם-כישות-חושים-וקליטה-p99425257/",
+      "destination": "/books/man-as-sense-being/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%94%D7%90%D7%93%D7%9D-%D7%9B%D7%99%D7%A9%D7%95%D7%AA-%D7%97%D7%95%D7%A9%D7%99%D7%9D-%D7%95%D7%A7%D7%9C%D7%99%D7%98%D7%94-p99425257",
+      "destination": "/books/man-as-sense-being/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%94%D7%90%D7%93%D7%9D-%D7%9B%D7%99%D7%A9%D7%95%D7%AA-%D7%97%D7%95%D7%A9%D7%99%D7%9D-%D7%95%D7%A7%D7%9C%D7%99%D7%98%D7%94-p99425257/",
       "destination": "/books/man-as-sense-being/",
       "permanent": true
     },
@@ -221,7 +431,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/הטמפרמנטים-האנושיים-p99425271/",
+      "destination": "/books/human-temperaments/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%94%D7%98%D7%9E%D7%A4%D7%A8%D7%9E%D7%A0%D7%98%D7%99%D7%9D-%D7%94%D7%90%D7%A0%D7%95%D7%A9%D7%99%D7%99%D7%9D-p99425271",
+      "destination": "/books/human-temperaments/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%94%D7%98%D7%9E%D7%A4%D7%A8%D7%9E%D7%A0%D7%98%D7%99%D7%9D-%D7%94%D7%90%D7%A0%D7%95%D7%A9%D7%99%D7%99%D7%9D-p99425271/",
       "destination": "/books/human-temperaments/",
       "permanent": true
     },
@@ -231,7 +451,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/מטמורפוזות-של-חיי-הנפש-2-p99425403/",
+      "destination": "/books/metamorphoses-of-soul-life-2/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%9E%D7%98%D7%9E%D7%95%D7%A8%D7%A4%D7%95%D7%96%D7%95%D7%AA-%D7%A9%D7%9C-%D7%97%D7%99%D7%99-%D7%94%D7%A0%D7%A4%D7%A9-2-p99425403",
+      "destination": "/books/metamorphoses-of-soul-life-2/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%9E%D7%98%D7%9E%D7%95%D7%A8%D7%A4%D7%95%D7%96%D7%95%D7%AA-%D7%A9%D7%9C-%D7%97%D7%99%D7%99-%D7%94%D7%A0%D7%A4%D7%A9-2-p99425403/",
       "destination": "/books/metamorphoses-of-soul-life-2/",
       "permanent": true
     },
@@ -241,7 +471,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/מטמורפוזות-של-חיי-הנפש-p99425429/",
+      "destination": "/books/metamorphoses-of-soul-life/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%9E%D7%98%D7%9E%D7%95%D7%A8%D7%A4%D7%95%D7%96%D7%95%D7%AA-%D7%A9%D7%9C-%D7%97%D7%99%D7%99-%D7%94%D7%A0%D7%A4%D7%A9-p99425429",
+      "destination": "/books/metamorphoses-of-soul-life/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%9E%D7%98%D7%9E%D7%95%D7%A8%D7%A4%D7%95%D7%96%D7%95%D7%AA-%D7%A9%D7%9C-%D7%97%D7%99%D7%99-%D7%94%D7%A0%D7%A4%D7%A9-p99425429/",
       "destination": "/books/metamorphoses-of-soul-life/",
       "permanent": true
     },
@@ -251,7 +491,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/היבטים-קוסמיים-בחיים-בין-מוות-ולידה-מחדש-p101261633/",
+      "destination": "/books/cosmic-aspects-between-death-and-rebirth/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%94%D7%99%D7%91%D7%98%D7%99%D7%9D-%D7%A7%D7%95%D7%A1%D7%9E%D7%99%D7%99%D7%9D-%D7%91%D7%97%D7%99%D7%99%D7%9D-%D7%91%D7%99%D7%9F-%D7%9E%D7%95%D7%95%D7%AA-%D7%95%D7%9C%D7%99%D7%93%D7%94-%D7%9E%D7%97%D7%93%D7%A9-p101261633",
+      "destination": "/books/cosmic-aspects-between-death-and-rebirth/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%94%D7%99%D7%91%D7%98%D7%99%D7%9D-%D7%A7%D7%95%D7%A1%D7%9E%D7%99%D7%99%D7%9D-%D7%91%D7%97%D7%99%D7%99%D7%9D-%D7%91%D7%99%D7%9F-%D7%9E%D7%95%D7%95%D7%AA-%D7%95%D7%9C%D7%99%D7%93%D7%94-%D7%9E%D7%97%D7%93%D7%A9-p101261633/",
       "destination": "/books/cosmic-aspects-between-death-and-rebirth/",
       "permanent": true
     },
@@ -261,7 +511,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/מסרים-אל-מעבר-לסף-p103990681/",
+      "destination": "/books/messages-beyond-the-threshold/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%9E%D7%A1%D7%A8%D7%99%D7%9D-%D7%90%D7%9C-%D7%9E%D7%A2%D7%91%D7%A8-%D7%9C%D7%A1%D7%A3-p103990681",
+      "destination": "/books/messages-beyond-the-threshold/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%9E%D7%A1%D7%A8%D7%99%D7%9D-%D7%90%D7%9C-%D7%9E%D7%A2%D7%91%D7%A8-%D7%9C%D7%A1%D7%A3-p103990681/",
       "destination": "/books/messages-beyond-the-threshold/",
       "permanent": true
     },
@@ -271,7 +531,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/ייחודו-של-אוונגליון-יוחנן-p110983909/",
+      "destination": "/books/uniqueness-of-john-gospel/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%99%D7%99%D7%97%D7%95%D7%93%D7%95-%D7%A9%D7%9C-%D7%90%D7%95%D7%95%D7%A0%D7%92%D7%9C%D7%99%D7%95%D7%9F-%D7%99%D7%95%D7%97%D7%A0%D7%9F-p110983909",
+      "destination": "/books/uniqueness-of-john-gospel/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%99%D7%99%D7%97%D7%95%D7%93%D7%95-%D7%A9%D7%9C-%D7%90%D7%95%D7%95%D7%A0%D7%92%D7%9C%D7%99%D7%95%D7%9F-%D7%99%D7%95%D7%97%D7%A0%D7%9F-p110983909/",
       "destination": "/books/uniqueness-of-john-gospel/",
       "permanent": true
     },
@@ -281,7 +551,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/שליחותו-של-מיכאל-p114340787/",
+      "destination": "/books/mission-of-michael/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%A9%D7%9C%D7%99%D7%97%D7%95%D7%AA%D7%95-%D7%A9%D7%9C-%D7%9E%D7%99%D7%9B%D7%90%D7%9C-p114340787",
+      "destination": "/books/mission-of-michael/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%A9%D7%9C%D7%99%D7%97%D7%95%D7%AA%D7%95-%D7%A9%D7%9C-%D7%9E%D7%99%D7%9B%D7%90%D7%9C-p114340787/",
       "destination": "/books/mission-of-michael/",
       "permanent": true
     },
@@ -291,7 +571,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/משימתן-של-נפשות-העמים-p116120084/",
+      "destination": "/books/mission-of-folk-souls/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%9E%D7%A9%D7%99%D7%9E%D7%AA%D7%9F-%D7%A9%D7%9C-%D7%A0%D7%A4%D7%A9%D7%95%D7%AA-%D7%94%D7%A2%D7%9E%D7%99%D7%9D-p116120084",
+      "destination": "/books/mission-of-folk-souls/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%9E%D7%A9%D7%99%D7%9E%D7%AA%D7%9F-%D7%A9%D7%9C-%D7%A0%D7%A4%D7%A9%D7%95%D7%AA-%D7%94%D7%A2%D7%9E%D7%99%D7%9D-p116120084/",
       "destination": "/books/mission-of-folk-souls/",
       "permanent": true
     },
@@ -301,7 +591,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/נפש-אדם-התפתחות-עולם-p129029735/",
+      "destination": "/books/human-soul-world-evolution/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%A0%D7%A4%D7%A9-%D7%90%D7%93%D7%9D-%D7%94%D7%AA%D7%A4%D7%AA%D7%97%D7%95%D7%AA-%D7%A2%D7%95%D7%9C%D7%9D-p129029735",
+      "destination": "/books/human-soul-world-evolution/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%A0%D7%A4%D7%A9-%D7%90%D7%93%D7%9D-%D7%94%D7%AA%D7%A4%D7%AA%D7%97%D7%95%D7%AA-%D7%A2%D7%95%D7%9C%D7%9D-p129029735/",
       "destination": "/books/human-soul-world-evolution/",
       "permanent": true
     },
@@ -311,7 +611,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/על-השפה-והדיבור-p654538940/",
+      "destination": "/books/on-language-and-speech/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%A2%D7%9C-%D7%94%D7%A9%D7%A4%D7%94-%D7%95%D7%94%D7%93%D7%99%D7%91%D7%95%D7%A8-p654538940",
+      "destination": "/books/on-language-and-speech/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%A2%D7%9C-%D7%94%D7%A9%D7%A4%D7%94-%D7%95%D7%94%D7%93%D7%99%D7%91%D7%95%D7%A8-p654538940/",
       "destination": "/books/on-language-and-speech/",
       "permanent": true
     },
@@ -321,7 +631,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/משפטים-מנחים-אנתרופוסופיים-p680701581/",
+      "destination": "/books/anthroposophical-leading-thoughts/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%9E%D7%A9%D7%A4%D7%98%D7%99%D7%9D-%D7%9E%D7%A0%D7%97%D7%99%D7%9D-%D7%90%D7%A0%D7%AA%D7%A8%D7%95%D7%A4%D7%95%D7%A1%D7%95%D7%A4%D7%99%D7%99%D7%9D-p680701581",
+      "destination": "/books/anthroposophical-leading-thoughts/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%9E%D7%A9%D7%A4%D7%98%D7%99%D7%9D-%D7%9E%D7%A0%D7%97%D7%99%D7%9D-%D7%90%D7%A0%D7%AA%D7%A8%D7%95%D7%A4%D7%95%D7%A1%D7%95%D7%A4%D7%99%D7%99%D7%9D-p680701581/",
       "destination": "/books/anthroposophical-leading-thoughts/",
       "permanent": true
     },
@@ -331,7 +651,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/אנתרופוסופיה-מן-המסד-p99404696/",
+      "destination": "/books/anthroposophy-from-the-foundation/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%90%D7%A0%D7%AA%D7%A8%D7%95%D7%A4%D7%95%D7%A1%D7%95%D7%A4%D7%99%D7%94-%D7%9E%D7%9F-%D7%94%D7%9E%D7%A1%D7%93-p99404696",
+      "destination": "/books/anthroposophy-from-the-foundation/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%90%D7%A0%D7%AA%D7%A8%D7%95%D7%A4%D7%95%D7%A1%D7%95%D7%A4%D7%99%D7%94-%D7%9E%D7%9F-%D7%94%D7%9E%D7%A1%D7%93-p99404696/",
       "destination": "/books/anthroposophy-from-the-foundation/",
       "permanent": true
     },
@@ -341,7 +671,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/התגלויות-הקארמה-באדם-ובעולם-p99404629/",
+      "destination": "/books/karmic-revelations/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%94%D7%AA%D7%92%D7%9C%D7%95%D7%99%D7%95%D7%AA-%D7%94%D7%A7%D7%90%D7%A8%D7%9E%D7%94-%D7%91%D7%90%D7%93%D7%9D-%D7%95%D7%91%D7%A2%D7%95%D7%9C%D7%9D-p99404629",
+      "destination": "/books/karmic-revelations/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%94%D7%AA%D7%92%D7%9C%D7%95%D7%99%D7%95%D7%AA-%D7%94%D7%A7%D7%90%D7%A8%D7%9E%D7%94-%D7%91%D7%90%D7%93%D7%9D-%D7%95%D7%91%D7%A2%D7%95%D7%9C%D7%9D-p99404629/",
       "destination": "/books/karmic-revelations/",
       "permanent": true
     },
@@ -351,7 +691,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/מן-הרשימות-האקשיות-p99406667/",
+      "destination": "/books/from-the-akashic-record/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%9E%D7%9F-%D7%94%D7%A8%D7%A9%D7%99%D7%9E%D7%95%D7%AA-%D7%94%D7%90%D7%A7%D7%A9%D7%99%D7%95%D7%AA-p99406667",
+      "destination": "/books/from-the-akashic-record/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%9E%D7%9F-%D7%94%D7%A8%D7%A9%D7%99%D7%9E%D7%95%D7%AA-%D7%94%D7%90%D7%A7%D7%A9%D7%99%D7%95%D7%AA-p99406667/",
       "destination": "/books/from-the-akashic-record/",
       "permanent": true
     },
@@ -361,7 +711,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/מדיטציות-ואמרות-התבוננות-p99708666/",
+      "destination": "/books/meditations-and-contemplative-sayings/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%9E%D7%93%D7%99%D7%98%D7%A6%D7%99%D7%95%D7%AA-%D7%95%D7%90%D7%9E%D7%A8%D7%95%D7%AA-%D7%94%D7%AA%D7%91%D7%95%D7%A0%D7%A0%D7%95%D7%AA-p99708666",
+      "destination": "/books/meditations-and-contemplative-sayings/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%9E%D7%93%D7%99%D7%98%D7%A6%D7%99%D7%95%D7%AA-%D7%95%D7%90%D7%9E%D7%A8%D7%95%D7%AA-%D7%94%D7%AA%D7%91%D7%95%D7%A0%D7%A0%D7%95%D7%AA-p99708666/",
       "destination": "/books/meditations-and-contemplative-sayings/",
       "permanent": true
     },
@@ -371,7 +731,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/עיונים-אזוטריים-כרך-א-p98888130/",
+      "destination": "/books/esoteric-studies-vol-01/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%A2%D7%99%D7%95%D7%A0%D7%99%D7%9D-%D7%90%D7%96%D7%95%D7%98%D7%A8%D7%99%D7%99%D7%9D-%D7%9B%D7%A8%D7%9A-%D7%90-p98888130",
+      "destination": "/books/esoteric-studies-vol-01/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%A2%D7%99%D7%95%D7%A0%D7%99%D7%9D-%D7%90%D7%96%D7%95%D7%98%D7%A8%D7%99%D7%99%D7%9D-%D7%9B%D7%A8%D7%9A-%D7%90-p98888130/",
       "destination": "/books/esoteric-studies-vol-01/",
       "permanent": true
     },
@@ -381,7 +751,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/עיונים-אזוטריים-כרך-ג-p98975805/",
+      "destination": "/books/esoteric-studies-vol-03/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%A2%D7%99%D7%95%D7%A0%D7%99%D7%9D-%D7%90%D7%96%D7%95%D7%98%D7%A8%D7%99%D7%99%D7%9D-%D7%9B%D7%A8%D7%9A-%D7%92-p98975805",
+      "destination": "/books/esoteric-studies-vol-03/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%A2%D7%99%D7%95%D7%A0%D7%99%D7%9D-%D7%90%D7%96%D7%95%D7%98%D7%A8%D7%99%D7%99%D7%9D-%D7%9B%D7%A8%D7%9A-%D7%92-p98975805/",
       "destination": "/books/esoteric-studies-vol-03/",
       "permanent": true
     },
@@ -391,7 +771,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/עיונים-אזוטריים-כרך-ד-p98975807/",
+      "destination": "/books/esoteric-studies-vol-04/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%A2%D7%99%D7%95%D7%A0%D7%99%D7%9D-%D7%90%D7%96%D7%95%D7%98%D7%A8%D7%99%D7%99%D7%9D-%D7%9B%D7%A8%D7%9A-%D7%93-p98975807",
+      "destination": "/books/esoteric-studies-vol-04/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%A2%D7%99%D7%95%D7%A0%D7%99%D7%9D-%D7%90%D7%96%D7%95%D7%98%D7%A8%D7%99%D7%99%D7%9D-%D7%9B%D7%A8%D7%9A-%D7%93-p98975807/",
       "destination": "/books/esoteric-studies-vol-04/",
       "permanent": true
     },
@@ -401,7 +791,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/עיונים-אזוטריים-כרך-ה-p98975809/",
+      "destination": "/books/esoteric-studies-vol-05/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%A2%D7%99%D7%95%D7%A0%D7%99%D7%9D-%D7%90%D7%96%D7%95%D7%98%D7%A8%D7%99%D7%99%D7%9D-%D7%9B%D7%A8%D7%9A-%D7%94-p98975809",
+      "destination": "/books/esoteric-studies-vol-05/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%A2%D7%99%D7%95%D7%A0%D7%99%D7%9D-%D7%90%D7%96%D7%95%D7%98%D7%A8%D7%99%D7%99%D7%9D-%D7%9B%D7%A8%D7%9A-%D7%94-p98975809/",
       "destination": "/books/esoteric-studies-vol-05/",
       "permanent": true
     },
@@ -411,7 +811,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/עיונים-אזוטריים-כרך-ו-p98975828/",
+      "destination": "/books/esoteric-studies-vol-06/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%A2%D7%99%D7%95%D7%A0%D7%99%D7%9D-%D7%90%D7%96%D7%95%D7%98%D7%A8%D7%99%D7%99%D7%9D-%D7%9B%D7%A8%D7%9A-%D7%95-p98975828",
+      "destination": "/books/esoteric-studies-vol-06/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%A2%D7%99%D7%95%D7%A0%D7%99%D7%9D-%D7%90%D7%96%D7%95%D7%98%D7%A8%D7%99%D7%99%D7%9D-%D7%9B%D7%A8%D7%9A-%D7%95-p98975828/",
       "destination": "/books/esoteric-studies-vol-06/",
       "permanent": true
     },
@@ -421,7 +831,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/עיונים-אזוטריים-כרך-ז-p98975830/",
+      "destination": "/books/esoteric-studies-vol-07/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%A2%D7%99%D7%95%D7%A0%D7%99%D7%9D-%D7%90%D7%96%D7%95%D7%98%D7%A8%D7%99%D7%99%D7%9D-%D7%9B%D7%A8%D7%9A-%D7%96-p98975830",
+      "destination": "/books/esoteric-studies-vol-07/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%A2%D7%99%D7%95%D7%A0%D7%99%D7%9D-%D7%90%D7%96%D7%95%D7%98%D7%A8%D7%99%D7%99%D7%9D-%D7%9B%D7%A8%D7%9A-%D7%96-p98975830/",
       "destination": "/books/esoteric-studies-vol-07/",
       "permanent": true
     },
@@ -431,7 +851,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/עיונים-אזוטריים-כרך-ח-p99221403/",
+      "destination": "/books/esoteric-studies-vol-08/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%A2%D7%99%D7%95%D7%A0%D7%99%D7%9D-%D7%90%D7%96%D7%95%D7%98%D7%A8%D7%99%D7%99%D7%9D-%D7%9B%D7%A8%D7%9A-%D7%97-p99221403",
+      "destination": "/books/esoteric-studies-vol-08/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%A2%D7%99%D7%95%D7%A0%D7%99%D7%9D-%D7%90%D7%96%D7%95%D7%98%D7%A8%D7%99%D7%99%D7%9D-%D7%9B%D7%A8%D7%9A-%D7%97-p99221403/",
       "destination": "/books/esoteric-studies-vol-08/",
       "permanent": true
     },
@@ -441,7 +871,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/עיונים-אזוטריים-כרך-ט-p99221409/",
+      "destination": "/books/esoteric-studies-vol-09/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%A2%D7%99%D7%95%D7%A0%D7%99%D7%9D-%D7%90%D7%96%D7%95%D7%98%D7%A8%D7%99%D7%99%D7%9D-%D7%9B%D7%A8%D7%9A-%D7%98-p99221409",
+      "destination": "/books/esoteric-studies-vol-09/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%A2%D7%99%D7%95%D7%A0%D7%99%D7%9D-%D7%90%D7%96%D7%95%D7%98%D7%A8%D7%99%D7%99%D7%9D-%D7%9B%D7%A8%D7%9A-%D7%98-p99221409/",
       "destination": "/books/esoteric-studies-vol-09/",
       "permanent": true
     },
@@ -451,7 +891,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/עיונים-אזוטריים-כרך-ב-p99221032/",
+      "destination": "/books/esoteric-studies-vol-02/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%A2%D7%99%D7%95%D7%A0%D7%99%D7%9D-%D7%90%D7%96%D7%95%D7%98%D7%A8%D7%99%D7%99%D7%9D-%D7%9B%D7%A8%D7%9A-%D7%91-p99221032",
+      "destination": "/books/esoteric-studies-vol-02/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%A2%D7%99%D7%95%D7%A0%D7%99%D7%9D-%D7%90%D7%96%D7%95%D7%98%D7%A8%D7%99%D7%99%D7%9D-%D7%9B%D7%A8%D7%9A-%D7%91-p99221032/",
       "destination": "/books/esoteric-studies-vol-02/",
       "permanent": true
     },
@@ -461,7 +911,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/עיונים-אזוטריים-כרך-י-p99221894/",
+      "destination": "/books/esoteric-studies-vol-10/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%A2%D7%99%D7%95%D7%A0%D7%99%D7%9D-%D7%90%D7%96%D7%95%D7%98%D7%A8%D7%99%D7%99%D7%9D-%D7%9B%D7%A8%D7%9A-%D7%99-p99221894",
+      "destination": "/books/esoteric-studies-vol-10/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%A2%D7%99%D7%95%D7%A0%D7%99%D7%9D-%D7%90%D7%96%D7%95%D7%98%D7%A8%D7%99%D7%99%D7%9D-%D7%9B%D7%A8%D7%9A-%D7%99-p99221894/",
       "destination": "/books/esoteric-studies-vol-10/",
       "permanent": true
     },
@@ -471,7 +931,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/עיונים-אזוטריים-כרך-י-א-p99221940/",
+      "destination": "/books/esoteric-studies-vol-11/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%A2%D7%99%D7%95%D7%A0%D7%99%D7%9D-%D7%90%D7%96%D7%95%D7%98%D7%A8%D7%99%D7%99%D7%9D-%D7%9B%D7%A8%D7%9A-%D7%99-%D7%90-p99221940",
+      "destination": "/books/esoteric-studies-vol-11/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%A2%D7%99%D7%95%D7%A0%D7%99%D7%9D-%D7%90%D7%96%D7%95%D7%98%D7%A8%D7%99%D7%99%D7%9D-%D7%9B%D7%A8%D7%9A-%D7%99-%D7%90-p99221940/",
       "destination": "/books/esoteric-studies-vol-11/",
       "permanent": true
     },
@@ -481,7 +951,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/עיונים-אזוטריים-כרך-י-ג-p99240357/",
+      "destination": "/books/esoteric-studies-vol-13/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%A2%D7%99%D7%95%D7%A0%D7%99%D7%9D-%D7%90%D7%96%D7%95%D7%98%D7%A8%D7%99%D7%99%D7%9D-%D7%9B%D7%A8%D7%9A-%D7%99-%D7%92-p99240357",
+      "destination": "/books/esoteric-studies-vol-13/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%A2%D7%99%D7%95%D7%A0%D7%99%D7%9D-%D7%90%D7%96%D7%95%D7%98%D7%A8%D7%99%D7%99%D7%9D-%D7%9B%D7%A8%D7%9A-%D7%99-%D7%92-p99240357/",
       "destination": "/books/esoteric-studies-vol-13/",
       "permanent": true
     },
@@ -491,7 +971,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/עיונים-אזוטריים-כרך-י-ד-p99240372/",
+      "destination": "/books/esoteric-studies-vol-14/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%A2%D7%99%D7%95%D7%A0%D7%99%D7%9D-%D7%90%D7%96%D7%95%D7%98%D7%A8%D7%99%D7%99%D7%9D-%D7%9B%D7%A8%D7%9A-%D7%99-%D7%93-p99240372",
+      "destination": "/books/esoteric-studies-vol-14/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%A2%D7%99%D7%95%D7%A0%D7%99%D7%9D-%D7%90%D7%96%D7%95%D7%98%D7%A8%D7%99%D7%99%D7%9D-%D7%9B%D7%A8%D7%9A-%D7%99-%D7%93-p99240372/",
       "destination": "/books/esoteric-studies-vol-14/",
       "permanent": true
     },
@@ -501,7 +991,17 @@
       "permanent": true
     },
     {
+      "source": "/online-store/עיונים-אזוטריים-כרך-י-ב-p99322895/",
+      "destination": "/books/esoteric-studies-vol-12/",
+      "permanent": true
+    },
+    {
       "source": "/online-store/%D7%A2%D7%99%D7%95%D7%A0%D7%99%D7%9D-%D7%90%D7%96%D7%95%D7%98%D7%A8%D7%99%D7%99%D7%9D-%D7%9B%D7%A8%D7%9A-%D7%99-%D7%91-p99322895",
+      "destination": "/books/esoteric-studies-vol-12/",
+      "permanent": true
+    },
+    {
+      "source": "/online-store/%D7%A2%D7%99%D7%95%D7%A0%D7%99%D7%9D-%D7%90%D7%96%D7%95%D7%98%D7%A8%D7%99%D7%99%D7%9D-%D7%9B%D7%A8%D7%9A-%D7%99-%D7%91-p99322895/",
       "destination": "/books/esoteric-studies-vol-12/",
       "permanent": true
     },
@@ -511,7 +1011,17 @@
       "permanent": true
     },
     {
+      "source": "/tiltan-index/",
+      "destination": "/subject-index/",
+      "permanent": true
+    },
+    {
       "source": "/יצירת-קשר",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/יצירת-קשר/",
       "destination": "/contact/",
       "permanent": true
     },
@@ -521,12 +1031,27 @@
       "permanent": true
     },
     {
+      "source": "/%D7%99%D7%A6%D7%99%D7%A8%D7%AA-%D7%A7%D7%A9%D7%A8/",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
       "source": "/online-store",
       "destination": "/books/",
       "permanent": true
     },
     {
+      "source": "/online-store/",
+      "destination": "/books/",
+      "permanent": true
+    },
+    {
       "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home/",
       "destination": "/",
       "permanent": true
     }

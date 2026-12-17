@@ -61,6 +61,7 @@ p { margin: 0 0 1em; }
 .section--tint .lead, .section--tint .small { color: #3f3d3d; }
 
 /* Header: logo + tagline row, then full-width tab bar (as on the original) */
+:root { --header-h: 7.85rem; } /* sticky header height (~125px) on desktop */
 .site-header { background: var(--cream); position: sticky; top: 0; z-index: 50; }
 .site-header__bar { display: flex; align-items: center; gap: 0.5rem 1rem; padding-block: 0.5rem; }
 .brand { display: flex; align-items: center; gap: 1.25rem; line-height: 0; margin-inline-end: auto; text-decoration: none; }
@@ -214,7 +215,7 @@ textarea { min-height: 9rem; resize: vertical; }
 .buy__status { margin: 0; color: var(--muted); }
 .buy.is-failed .buy__fallback { font-weight: 400; font-size: 1.05rem; }
 .book__desc { max-width: 42rem; }
-@media (min-width: 52rem) { .book { grid-template-columns: minmax(0, 340px) 1fr; gap: 3rem; align-items: start; } .book__cover { position: sticky; top: 6rem; } }
+@media (min-width: 52rem) { .book { grid-template-columns: minmax(0, 340px) 1fr; gap: 3rem; align-items: start; } .book__cover { position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; } }
 .lecture-list { columns: 1; padding-inline-start: 1.25rem; }
 .lecture-list li { margin-bottom: 0.35rem; break-inside: avoid; }
 .lecture-list small { color: var(--muted); }
