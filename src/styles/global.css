@@ -71,16 +71,20 @@ p { margin: 0 0 1em; }
 .cart-link, .menu-btn { color: var(--teal); display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.55rem; border-radius: var(--radius); min-width: 44px; min-height: 44px; justify-content: center; }
 .cart-link:hover, .menu-btn:hover { background: var(--sand); color: var(--teal); }
 .menu-btn { background: var(--white); border: 1px solid var(--line); font: inherit; cursor: pointer; order: 1; }
-.site-nav { background: var(--white); }
+.site-nav { background: #104249; border-block: 1px solid #0a2d32; }
 .site-nav ul { list-style: none; display: flex; flex-wrap: wrap; margin: 0; padding: 0; }
 .site-nav li { flex: 1 1 33%; display: flex; }
-.site-nav a { flex: 1; display: block; padding: 0.6rem 0.7rem; text-align: center; text-decoration: none; color: var(--ink); background: var(--white); font-size: 1.1rem; }
-.site-nav a:hover { background: var(--paper); color: var(--teal); }
-.site-nav a[aria-current='page'] { background: #ede9e1; color: var(--ink); }
+.site-nav a { flex: 1; display: block; padding: 0.6rem 0.7rem; text-align: center; text-decoration: none; color: #fbf6e9; background: #104249; border-bottom: 3px solid transparent; font-size: 1.1rem; }
+.site-nav li + li a { border-inline-start: 1px solid #25606a; }
+.site-nav a:hover { background: #1b5660; color: #ffffff; }
+.site-nav a[aria-current='page'], .site-nav a[aria-current='page']:hover { background: #f6f0de; color: #104249; border-bottom-color: #439ba0; }
+.site-nav a:focus-visible { outline: 3px solid #dce9b0; outline-offset: -3px; border-radius: 0; }
+.site-nav a[aria-current='page']:focus-visible { outline-color: #104249; }
 .js-menu .site-nav { display: none; }
 .js-menu .site-nav.is-open { display: block; }
 .js-menu .site-nav ul { flex-direction: column; }
 .js-menu .site-nav li { flex: none; }
+.js-menu .site-nav li + li a { border-inline-start: 0; border-top: 1px solid #25606a; }
 .cart-link { position: relative; }
 .cart-badge { position: absolute; top: 2px; inset-inline-end: 0; min-width: 1.15rem; height: 1.15rem; padding: 0 0.3rem; border-radius: 999px; background: var(--teal); color: #fff; font-size: 0.72rem; line-height: 1.15rem; text-align: center; }
 .cart-badge[hidden] { display: none; }
@@ -90,6 +94,7 @@ p { margin: 0 0 1em; }
   .js-menu .site-nav { display: block; }
   .js-menu .site-nav ul { flex-direction: row; }
   .js-menu .site-nav li { flex: 1; }
+  .js-menu .site-nav li + li a { border-top: 0; border-inline-start: 1px solid #25606a; }
   .site-nav li { flex: 1; }
   .menu-btn { display: none; }
   .cart { order: 0; }
