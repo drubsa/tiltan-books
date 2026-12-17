@@ -58,7 +58,7 @@ const placeholder = description === 'תיאור הספר יתווסף בקרוב
       ...(book.volume ? [{ name: t('nav.iyunim'), href: '/iyunim/' }] : []),
       { name: book.title },
     ]} />
-    <article class="book" data-draft-source={placeholder ? 'missing-description' : undefined}>
+    <article class="book">
       <div class="book__cover"><Cover book={book} width={320} sizes="(min-width: 52rem) 320px, 70vw" loading="eager" /></div>
       <div>
         <h1>{book.title}</h1>
@@ -68,7 +68,7 @@ const placeholder = description === 'תיאור הספר יתווסף בקרוב
         <p class="price"><span class="visually-hidden">{t('common.price')}: </span>{priceFmt(book.price)} {t('common.currency')}</p>
         <BuyWidget book={book} />
         <div class="book__desc">
-          {description && (placeholder ? <p><mark class="draft" data-draft title={t('draft.title')}>{description}</mark></p> : <p>{description}</p>)}
+          {description && <p>{description}</p>}
         </div>
         <h2 class="visually-hidden">{t('book.details')}</h2>
         <dl class="facts">

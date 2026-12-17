@@ -27,7 +27,7 @@ const current = path ?? Astro.url.pathname;
 const ecwidSrc = `https://app.ecwid.com/script.js?${SITE.ecwidStoreId}&data_platform=code&data_date=${SITE.ecwidDataDate}`;
 ---
 <!doctype html>
-<html lang={lang} dir={dirOf[lang]} class={SITE.showDraftsByDefault ? 'show-drafts' : ''} data-drafts-default={String(SITE.showDraftsByDefault)}>
+<html lang={lang} dir={dirOf[lang]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -55,9 +55,6 @@ const ecwidSrc = `https://app.ecwid.com/script.js?${SITE.ecwidStoreId}&data_plat
     <meta name="twitter:image" content={ogImage} />
     {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
     {/* Future English: <link rel="alternate" hreflang="en" href="https://www.tiltanbooks.com/en/..."> */}
-    <script is:inline>
-      try { var s = localStorage.getItem('tiltan-drafts'); if (s !== null) document.documentElement.classList.toggle('show-drafts', s === '1'); } catch (e) {}
-    </script>
   </head>
   <body>
     <a class="skip" href="#main">{t('site.skip')}</a>
@@ -66,17 +63,6 @@ const ecwidSrc = `https://app.ecwid.com/script.js?${SITE.ecwidStoreId}&data_plat
       <slot />
     </main>
     <Footer />
-    <script>
-      const cb = document.getElementById('draft-toggle') as HTMLInputElement | null;
-      if (cb) {
-        const root = document.documentElement;
-        cb.checked = root.classList.contains('show-drafts');
-        cb.addEventListener('change', () => {
-          root.classList.toggle('show-drafts', cb.checked);
-          try { localStorage.setItem('tiltan-drafts', cb.checked ? '1' : '0'); } catch {}
-        });
-      }
-    </script>
     {ecwid && (
       <script is:inline define:vars={{ ecwidSrc, mode: ecwid }}>
         // Ecwid is loaded only on pages that need it, asynchronously, after the page has loaded.

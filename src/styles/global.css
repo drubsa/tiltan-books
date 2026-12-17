@@ -290,12 +290,6 @@ table.index { border-collapse: collapse; width: 100%; font-size: 1rem; }
 .footer-h { font-family: var(--font-head); font-size: 1.15rem; color: var(--head); margin-bottom: 0.5rem; }
 .site-footer li { padding-block: 0.15rem; }
 .site-footer .small { color: var(--muted); }
-.draft-toggle { font-weight: 400; display: flex; gap: 0.5rem; align-items: flex-start; font-size: 0.95rem; }
-.draft-toggle input { width: 1.1rem; height: 1.1rem; margin-top: 0.3rem; }
-
-/* Draft (unverified) copy — see DRAFT_FLAGS.md */
-mark.draft, [data-draft] { background: transparent; color: inherit; }
-.show-drafts mark.draft, .show-drafts [data-draft] { outline: 1.5px dashed var(--earth); outline-offset: 2px; background: rgba(213, 197, 173, 0.45); border-radius: 3px; }
 
 /* 404 */
 .nf { text-align: center; padding-block: 4rem; }
