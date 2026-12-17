@@ -2,12 +2,12 @@
 import Cover from './Cover.astro';
 import { bookPath, catKey, priceFmt, type Book } from '../lib/books';
 import { useTranslations } from '../i18n';
-interface Props { book: Book; badge?: string; filterable?: boolean; headingLevel?: 'h2' | 'h3'; text?: string }
-const { book, badge, filterable = false, headingLevel = 'h3', text } = Astro.props;
+interface Props { book: Book; badge?: string; filterable?: boolean; headingLevel?: 'h2' | 'h3'; text?: string; tooltip?: string }
+const { book, badge, filterable = false, headingLevel = 'h3', text, tooltip } = Astro.props;
 const t = useTranslations();
 const H = headingLevel;
 ---
-<article class={text ? 'card card--text' : 'card'} data-cat={filterable ? catKey(book) : undefined} data-search={filterable ? `${book.title} ${book.author}` : undefined}>
+<article class={[text ? 'card card--text' : 'card', tooltip ? 'card--tip' : ''].filter(Boolean).join(' ')} data-cat={filterable ? catKey(book) : undefined} data-search={filterable ? `${book.title} ${book.author}` : undefined}>
   <a class="card__cover" href={bookPath(book)} tabindex="-1" aria-hidden="true">
     <Cover book={book} width={200} sizes="(min-width: 900px) 200px, 42vw" />
   </a>
@@ -18,4 +18,5 @@ const H = headingLevel;
     <p class="card__price"><span class="visually-hidden">{t('common.price')}: </span>{priceFmt(book.price)} {t('common.currency')}</p>
     {text && <p class="card__text">{text}</p>}
   </div>
+  {tooltip && <div class="card__tip" aria-hidden="true">{tooltip}</div>}
 </article>

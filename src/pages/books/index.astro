@@ -9,6 +9,15 @@ import { SITE } from '../../config';
 
 const t = useTranslations();
 const counts = Object.fromEntries(CATEGORY_ORDER.map((k) => [k, books.filter((b) => catKey(b) === k).length]));
+const PLACEHOLDER = 'תיאור הספר יתווסף בקרוב.';
+function tip(d: string | undefined): string | undefined {
+  const s = (d ?? '').replace(/\s+/g, ' ').trim();
+  if (!s || s === PLACEHOLDER) return undefined;
+  if (s.length <= 200) return s;
+  const cut = s.slice(0, 200);
+  const i = cut.lastIndexOf(' ');
+  return cut.slice(0, i > 120 ? i : 200).replace(/[\s,.;:!?\-–]+$/, '') + '…';
+}
 const crumbs = [{ name: t('nav.home'), path: '/' }, { name: t('nav.books'), path: '/books/' }];
 const itemList = {
   '@context': 'https://schema.org', '@type': 'ItemList', name: t('catalog.h1'),
@@ -35,7 +44,7 @@ const itemList = {
     <p class="count" id="count" role="status" aria-live="polite"></p>
 
     <div class="grid" id="book-grid" data-total={books.length} data-count-tpl={t('catalog.count', { n: '{n}', total: '{total}' })}>
-      {books.map((b) => <BookCard book={b} filterable headingLevel="h2" />)}
+      {books.map((b) => <BookCard book={b} filterable headingLevel="h2" tooltip={tip(b.description)} />)}
     </div>
     <p id="empty" hidden>{t('catalog.empty')}</p>
   </div>
