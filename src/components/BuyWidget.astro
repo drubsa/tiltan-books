@@ -1,6 +1,6 @@
 ---
 // Native add-to-cart (client-side cart in localStorage; see src/scripts/cart.ts).
-import { useTranslations } from '../i18n';
+import { useTranslations, localePath } from '../i18n';
 import type { Book } from '../lib/books';
 import { SITE } from '../config';
 interface Props { book: Book }
@@ -30,4 +30,4 @@ const t = useTranslations();
     });
   }
 </script>
-<template id="buy-feedback-tpl"><strong>{t('book.added')}</strong><span data-qty></span> <a href="/cart/">{t('book.toCart')}</a></template>
+<template id="buy-feedback-tpl"><span class="buy__msg"><strong>{t('book.added')}</strong><span data-qty></span></span><span class="buy__actions"><a class="btn-go" href={localePath('/cart/')}>{t('book.toCart')}</a><a class="btn-back" href={localePath('/books/')}>{t('book.backToCatalog')}</a></span></template>

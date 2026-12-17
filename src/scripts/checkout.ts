@@ -180,11 +180,28 @@ const paypalMethod: PayMethod = {
       },
       onError: () => { showErr(submitError, `${M.paypalError} ${cfg.contact.email} · ${cfg.contact.phone}`); },
     };
-    const styleBase = { layout: 'vertical', shape: 'rect', height: 45, tagline: false };
+    const mk = (fundingSource: unknown, style: Record<string, unknown>) => pp.Buttons({ ...common, ...(fundingSource ? { fundingSource } : {}), style: { layout: 'vertical', shape: 'rect', tagline: false, ...style } });
+    const group = (cls: string, labelText: string, id: string) => {
+      const lab = el('p', { class: 'pp-label', id }, labelText);
+      const slot = el('div', { class: 'pp-slot', role: 'group', 'aria-labelledby': id });
+      const wrap = el('div', { class: cls }, lab, slot);
+      paypalBox.appendChild(wrap);
+      return slot;
+    };
     paypalBox.replaceChildren();
-    for (const [fs, color, label] of [[pp.FUNDING.PAYPAL, 'gold', 'paypal'], [pp.FUNDING.CARD, 'black', 'pay']] as const) {
-      const b = pp.Buttons({ ...common, fundingSource: fs, style: { ...styleBase, color, label } });
-      if (b.isEligible()) { const slot = el('div', { class: 'pp-slot' }); paypalBox.appendChild(slot); await b.render(slot); }
+    const card = mk(pp.FUNDING.CARD, { color: 'black', height: 48 });
+    if (card.isEligible()) {
+      await card.render(group('pp-group pp-group--card', M.payCardLabel, 'pp-card-label'));
+      const alt = mk(pp.FUNDING.PAYPAL, { color: 'white', height: 36 });
+      if (alt.isEligible()) await alt.render(group('pp-group pp-group--alt', M.payPaypalLabel, 'pp-alt-label'));
+    } else {
+      // Card not eligible: default stacked buttons so payment still works.
+      const dflt = mk(null, { color: 'gold', height: 45 });
+      if (dflt.isEligible()) {
+        const slot = el('div', { class: 'pp-slot' });
+        paypalBox.appendChild(slot);
+        await dflt.render(slot);
+      }
     }
     note(''); paypalState = 'ready';
   },
