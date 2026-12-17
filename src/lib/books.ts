@@ -8,12 +8,12 @@ export type Lecture = (typeof iyunimJson.byDate)[number];
 export const CATEGORY_KEYS = {
   'מדע הרוח': 'spirit',
   'עיונים אזוטריים': 'esoteric',
-  'מדע': 'science',
+  'מדע ורפואה': 'science',
   'חינוך ולדורף': 'waldorf',
   'ספרי יסוד באנתרופוסופיה': 'foundations',
 } as const;
 export type CategoryKey = (typeof CATEGORY_KEYS)[keyof typeof CATEGORY_KEYS];
-export const CATEGORY_ORDER: CategoryKey[] = ['spirit', 'esoteric', 'science', 'waldorf', 'foundations'];
+export const CATEGORY_ORDER: CategoryKey[] = ['spirit', 'foundations', 'waldorf', 'esoteric', 'science'];
 export const catKey = (b: Book): CategoryKey => CATEGORY_KEYS[b.category as keyof typeof CATEGORY_KEYS];
 
 const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/covers/*.{jpg,png}', { eager: true });
