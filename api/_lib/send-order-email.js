@@ -2,7 +2,7 @@
 import { fmtIls } from './catalog.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const METHOD_LABEL = { paypal: 'PayPal / כרטיס אשראי', bank_transfer: 'העברה בנקאית', other: 'דרכי תשלום אחרות' };
+const METHOD_LABEL = { paypal: 'PayPal / כרטיס אשראי', bank_transfer: 'העברה בנקאית', other: 'bit או דרכי תשלום אחרות' };
 
 const wrap = (inner) => `<!doctype html><html lang="he" dir="rtl"><body dir="rtl" style="margin:0;background:#f6f0de;font-family:Arial,'Varela Round',sans-serif;color:#444;direction:rtl;text-align:right"><div dir="rtl" style="max-width:640px;margin:0 auto;padding:24px;background:#fffdf6">${inner}</div></body></html>`;
 
@@ -25,7 +25,7 @@ function shopEmail(o) {
 function buyerEmail(o) {
   const next = o.method === 'paypal' ? 'התשלום התקבל, והספרים ייצאו אליכם בקרוב.'
     : o.method === 'bank_transfer' ? 'פרטי ההעברה הבנקאית וחשבונית מס יישלחו אליכם בדוא"ל נפרד.'
-    : 'תלתן הוצאה לאור תיצור איתכם קשר תוך 24 שעות לתיאום התשלום.';
+    : 'אנחנו ניצור איתכם קשר תוך 24 שעות לתיאום התשלום.';
   return wrap(`<h1 style="color:#104249;font-size:22px;margin:0 0 12px">תודה על הזמנתכם, ${esc(o.customer.name)}!</h1>
 <p>קיבלנו את הזמנתכם. מספר ההזמנה: <strong>${esc(o.orderNumber)}</strong></p><p>${next}</p>
 ${table(o)}
