@@ -37,10 +37,7 @@ const fanAngles = [20, 12, 4, -4, -12, -20]; // volume 1 on the right (RTL readi
       <div class="section-head"><h2 id="featured-h">{t('home.featuredTitle')}</h2><a href="/books/">{t('common.allBooks')} ←</a></div>
       <div class="grid grid--featured">
         {featured.map(({ book, badge, text }) => (
-          <div class="featured">
-            <BookCard book={book} badge={badge ?? undefined} />
-            <p class="card__text">{text}</p>
-          </div>
+          <BookCard book={book} badge={badge ?? undefined} text={text} />
         ))}
       </div>
     </div>
