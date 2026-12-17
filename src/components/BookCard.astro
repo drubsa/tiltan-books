@@ -17,6 +17,36 @@ const H = headingLevel;
     <p class="card__meta">{t(`categories.${catKey(book)}.name`)}</p>
     <p class="card__price"><span class="visually-hidden">{t('common.price')}: </span>{priceFmt(book.price)} {t('common.currency')}</p>
     {text && <p class="card__text">{text}</p>}
+    <button type="button" class="card__add" data-add-to-cart={book.id} aria-label={`${t('book.addToCart')}: ${book.title}`}>
+      <span class="card__add-l" data-l="add" aria-hidden="true">{t('book.addToCart')}</span>
+      <span class="card__add-l card__add-l--done" data-l="done" aria-hidden="true">{t('book.added')}</span>
+    </button>
   </div>
   {tooltip && <div class="card__tip" aria-hidden="true">{tooltip}</div>}
 </article>
+<script>
+  import { add } from '../scripts/cart';
+  let live: HTMLElement | null = null;
+  const timers = new WeakMap<HTMLElement, number>();
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as Element | null)?.closest<HTMLButtonElement>('.card__add');
+    if (!btn) return;
+    e.stopPropagation();
+    e.preventDefault();
+    add(btn.dataset.addToCart!);
+    const msg = (btn.querySelector('[data-l="done"]')?.textContent ?? '').trim();
+    btn.classList.add('is-added');
+    clearTimeout(timers.get(btn));
+    timers.set(btn, window.setTimeout(() => btn.classList.remove('is-added'), 1800));
+    if (!live) {
+      live = document.createElement('p');
+      live.className = 'visually-hidden';
+      live.setAttribute('role', 'status');
+      live.setAttribute('aria-live', 'polite');
+      document.body.appendChild(live);
+    }
+    const title = btn.closest('.card')?.querySelector('.card__title')?.textContent?.trim() ?? '';
+    // alternate a trailing nbsp so repeated identical messages are re-announced
+    live.textContent = `${msg}: ${title}` + (live.textContent?.endsWith('\u00a0') ? '' : '\u00a0');
+  });
+</script>
