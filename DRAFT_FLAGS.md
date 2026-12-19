@@ -16,7 +16,6 @@ Everything not marked below is copied from the old site (audit pages/catalog) or
 | אודות (/about/) | מרבית הספרים בתרגום אלישע אבשלום. | The translator clause ("most books translated by Elisha Avshalom") is inferred from the old home-page meta description and one product page; the catalog names a translator on only one book. Confirm per book. | `about.p1` |
 | אודות (/about/) | התרגום והעריכה נעשים מתוך נאמנות למקור ומתוך הקפדה על עברית ברורה. | Claim about translation/editing method is generic copy, not sourced (only the iyunim page mentions comparison with the German original). Verify or delete. | `about.p3` |
 | אודות (/about/) | ההוצאה פועלת מתוך אהבה לספר ולמדע הרוח, ומקווה להמשיך ולהרחיב את מבחר הספרים בעברית. | Generic "about us" sentiment and future plans — invented wording. Replace with the publisher's own words. | `about.p4` |
-| אודות (/about/) | כאן יתווספו בהמשך פרטים על ההוצאה, על צוות העבודה ועל ההיסטוריה שלה – לפי חומר שיימסר מבעלי האתר. | Placeholder for facts the audit could not find: founding date, team, history. The audit shows NO about page on the old site. | `about.p5` |
 | יצירת קשר (/contact/) | שליחת הודעה בוואטסאפ | WhatsApp link (wa.me) is derived from the phone number 050-5622386. It is not known that this number uses WhatsApp. | `contact.whatsapp` |
 | ספר כרך י"ב (/books/esoteric-studies-vol-12/) | תיאור הספר יתווסף בקרוב. | Placeholder: the product has no description on the old site. | (data) |
 
