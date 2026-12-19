@@ -432,3 +432,6 @@ table.index { border-collapse: collapse; width: 100%; font-size: 1rem; }
   .cart-line { grid-template-columns: 60px 1fr auto auto auto; grid-template-areas: 'img info qty sum rm'; }
   .cart-line__sum { min-width: 5rem; }
 }
+.form-status { margin: 0; padding: 0.7rem 1rem; border-radius: var(--radius); border-inline-start: 5px solid var(--earth); background: var(--earth-soft); }
+.form-status.ok { color: var(--teal); border-color: var(--teal); background: #e3f0ef; }
+.form-status.err { color: #7a3a14; border-color: #c9772e; background: #fbefe2; }

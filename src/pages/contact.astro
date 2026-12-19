@@ -24,17 +24,13 @@ const wa = `https://wa.me/${SITE.phoneIntl.replace('+', '')}`;
       </div>
       <div>
         <h2>{t('contact.formTitle')}</h2>
-        <!--
-          PLACEHOLDER FORM (no third-party service, by design): a plain mailto form.
-          It opens the visitor's mail client addressed to the publisher. A real form
-          backend ("טופס – יחובר בהמשך") can replace the action later.
-        -->
-        <form class="form" id="contact-form" action={`mailto:${SITE.email}`} method="post" enctype="text/plain" data-subject={t('contact.formSubject')}>
-          <div><label for="c-name">{t('contact.name')}</label><input type="text" id="c-name" name="name" autocomplete="name" required /></div>
-          <div><label for="c-email">{t('contact.emailField')}</label><input type="email" id="c-email" name="email" autocomplete="email" required dir="ltr" /></div>
-          <div><label for="c-msg">{t('contact.message')}</label><textarea id="c-msg" name="message" required></textarea></div>
+        <form class="form" id="contact-form" data-sending={t('contact.sending')} data-sent={t('contact.sent')} data-error={t('contact.sendError')}>
+          <div><label for="c-name">{t('contact.name')}</label><input type="text" id="c-name" name="name" autocomplete="name" maxlength="80" required /></div>
+          <div><label for="c-email">{t('contact.emailField')}</label><input type="email" id="c-email" name="email" autocomplete="email" maxlength="120" required dir="ltr" /></div>
+          <div><label for="c-msg">{t('contact.message')}</label><textarea id="c-msg" name="message" maxlength="5000" required></textarea></div>
+          <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
           <div><button class="btn" type="submit">{t('contact.send')}</button></div>
-          <p class="note">{t('contact.formNote')}</p>
+          <p class="form-status" id="contact-status" role="status" aria-live="polite" hidden></p>
         </form>
       </div>
     </div>
@@ -42,11 +38,20 @@ const wa = `https://wa.me/${SITE.phoneIntl.replace('+', '')}`;
 </Base>
 <script>
   const f = document.getElementById('contact-form') as HTMLFormElement | null;
-  f?.addEventListener('submit', (e) => {
+  const status = document.getElementById('contact-status')!;
+  const show = (msg: string, kind: 'ok' | 'err' | 'busy') => { status.textContent = msg; status.className = `form-status ${kind}`; status.hidden = false; };
+  f?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const d = new FormData(f);
-    const body = `${d.get('message')}\n\n— ${d.get('name')} (${d.get('email')})`;
-    const addr = f.getAttribute('action')!.replace('mailto:', '');
-    location.href = `mailto:${addr}?subject=${encodeURIComponent(f.dataset.subject!)}&body=${encodeURIComponent(body)}`;
+    const btn = f.querySelector('button[type=submit]') as HTMLButtonElement;
+    const label = btn.textContent;
+    btn.disabled = true; btn.textContent = f.dataset.sending!;
+    show(f.dataset.sending!, 'busy');
+    try {
+      const d = Object.fromEntries(new FormData(f).entries());
+      const r = await fetch('/api/contact/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.ok) { f.reset(); show(f.dataset.sent!, 'ok'); } else show(f.dataset.error!, 'err');
+    } catch { show(f.dataset.error!, 'err'); }
+    btn.disabled = false; btn.textContent = label;
   });
 </script>

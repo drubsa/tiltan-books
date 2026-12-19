@@ -40,7 +40,6 @@ const rel = related(book, 4);
 const vi = book.volume ? volumes.findIndex((v) => v.id === book.id) : -1;
 const prev = vi > 0 ? volumes[vi - 1] : null;
 const next = vi >= 0 && vi < volumes.length - 1 ? volumes[vi + 1] : null;
-const placeholder = description === 'תיאור הספר יתווסף בקרוב.';
 ---
 <Base
   title={`${book.title} | ${t('book.titleSuffix')}`}
