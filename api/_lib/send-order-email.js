@@ -9,7 +9,7 @@ const wrap = (inner) => `<!doctype html><html lang="he" dir="rtl"><body dir="rtl
 function table(order) {
   const rows = order.lines.map((l) => `<tr><td style="padding:6px 8px;border-bottom:1px solid #dbd3bf">${esc(l.title)}</td><td style="padding:6px 8px;border-bottom:1px solid #dbd3bf;text-align:center">${l.qty}</td><td style="padding:6px 8px;border-bottom:1px solid #dbd3bf">${fmtIls(l.unit)} ₪</td><td style="padding:6px 8px;border-bottom:1px solid #dbd3bf">${fmtIls(l.sum)} ₪</td></tr>`).join('');
   return `<table dir="rtl" style="width:100%;border-collapse:collapse;font-size:15px"><thead><tr style="background:#ede8d8"><th style="padding:6px 8px;text-align:right">ספר</th><th style="padding:6px 8px">כמות</th><th style="padding:6px 8px;text-align:right">מחיר</th><th style="padding:6px 8px;text-align:right">סכום</th></tr></thead><tbody>${rows}</tbody></table>
-<p style="margin:12px 0 0">סכום ביניים: ${fmtIls(order.subtotal)} ₪<br>משלוח לישראל: ${fmtIls(order.shipping)} ₪<br><strong style="color:#784622;font-size:17px">סה"כ: ${fmtIls(order.total)} ₪</strong></p>`;
+<p style="margin:12px 0 0">סכום ביניים: ${fmtIls(order.subtotal)} ₪<br>משלוח: ${fmtIls(order.shipping)} ₪<br><strong style="color:#784622;font-size:17px">סה"כ: ${fmtIls(order.total)} ₪</strong></p>`;
 }
 
 function shopEmail(o) {
