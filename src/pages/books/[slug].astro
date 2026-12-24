@@ -6,7 +6,7 @@ import BookCard from '../../components/BookCard.astro';
 import BuyWidget from '../../components/BuyWidget.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { useTranslations } from '../../i18n';
-import { books, bookPath, catKey, coverOf, related, priceFmt, lecturesOfVolume, bookOfVolume, volumes } from '../../lib/books';
+import { books, bookPath, categoryPath, catKey, coverOf, related, priceFmt, lecturesOfVolume, bookOfVolume, volumes } from '../../lib/books';
 import { bookLd, breadcrumbLd } from '../../lib/schema';
 
 export function getStaticPaths() {
@@ -21,11 +21,17 @@ let description = book.description;
 if (book.volume) {
   description = lectures.length ? t('book.volumeIntro', { n: book.volume, k: lectures.length }) : book.description;
 }
-const sample = lectures.slice(0, 3).map((l) => l.title.replace(/\s*\/\s*\d+$/, '')).filter((x, i, a) => a.indexOf(x) === i).join('، ');
-const trim = (s: string, n = 155) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n)).replace(/[,\s.،:-]+$/, '') + '…');
+const sampleAll = lectures
+  .map((l) => l.title.replace(/\s*\/\s*\d+$/, '').replace(/\s+[–-]\s+הרצאה\s+\S+$/, '').replace(/\s+-\s+\d+$/, '').replace(/[.…\s]+$/, ''))
+  .filter((x, i, a) => x && a.indexOf(x) === i);
+const trim = (s: string, n = 155) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n)).replace(/[,\s.:-]+$/, '') + '…');
+const volumeMeta = (k: number) => t('book.volumeMeta', { title: book.title, k: lectures.length, sample: sampleAll.slice(0, k).join(', ') });
+// Volumes: list as many sample lecture titles (max 3) as fit in 155 chars, never cutting mid-title.
+const fitK = [3, 2, 1].find((k) => volumeMeta(k).length <= 155);
 const metaDesc = book.volume
-  ? trim(t('book.volumeMeta', { title: book.title, k: lectures.length, sample }), 200)
+  ? fitK ? volumeMeta(fitK) : trim(volumeMeta(1), 155)
   : book.description && book.description !== 'תיאור הספר יתווסף בקרוב.' ? trim(`${book.title} – ${book.description}`) : t('book.descriptionFallback', { title: book.title, author: book.author });
+const pageTitle = book.title.includes('שטיינר') ? `${book.title} | ${t('book.titleSuffix')}` : `${book.title} – רודולף שטיינר | ${t('book.titleSuffix')}`;
 
 const src = coverOf(book);
 const og = await getImage({ src, width: Math.min(src.width, 800), format: 'jpeg', quality: 85 });
@@ -42,7 +48,7 @@ const prev = vi > 0 ? volumes[vi - 1] : null;
 const next = vi >= 0 && vi < volumes.length - 1 ? volumes[vi + 1] : null;
 ---
 <Base
-  title={`${book.title} | ${t('book.titleSuffix')}`}
+  title={pageTitle}
   description={metaDesc}
   path={bookPath(book)}
   image={ogUrl}
@@ -70,7 +76,7 @@ const next = vi >= 0 && vi < volumes.length - 1 ? volumes[vi + 1] : null;
         </div>
         <h2 class="visually-hidden">{t('book.details')}</h2>
         <dl class="facts">
-          <dt>{t('common.category')}</dt><dd><a href={`/books/?c=${cat}`}>{t(`categories.${cat}.name`)}</a></dd>
+          <dt>{t('common.category')}</dt><dd><a href={categoryPath(cat)}>{t(`categories.${cat}.name`)}</a></dd>
           {book.pages ? <><dt>{t('common.pages')}</dt><dd>{book.pages}</dd></> : null}
           {book.ga ? <><dt>{t('common.ga')}</dt><dd>{book.ga}</dd></> : null}
           {book.isbn ? <><dt>ISBN</dt><dd>{book.isbn}</dd></> : null}
@@ -96,7 +102,7 @@ const next = vi >= 0 && vi < volumes.length - 1 ? volumes[vi + 1] : null;
     )}
 
     <section class="section" aria-labelledby="rel-h">
-      <div class="section-head"><h2 id="rel-h">{t('book.related')}</h2><a href={`/books/?c=${cat}`}>{t('common.allBooks')} ←</a></div>
+      <div class="section-head"><h2 id="rel-h">{t('book.related')}</h2><a href={categoryPath(cat)}>{t('common.allBooks')} ←</a></div>
       <div class="grid">{rel.map((r) => <BookCard book={r} />)}</div>
     </section>
   </div>

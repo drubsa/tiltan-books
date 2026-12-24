@@ -1,13 +1,14 @@
 ---
-import Base from '../layouts/Base.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { useTranslations } from '../i18n';
-import { breadcrumbLd } from '../lib/schema';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { useTranslations } from '../../i18n';
+import { breadcrumbLd, subjectIndexLd } from '../../lib/schema';
+import { letterCounts, letterPath, SUBJECT_PDF } from '../../lib/subject-index';
 const t = useTranslations();
-const PDF = '/subject_index_mafteach_inyanim.pdf';
+const PDF = SUBJECT_PDF;
 const crumbs = [{ name: t('nav.home'), path: '/' }, { name: t('nav.subjectIndex'), path: '/subject-index/' }];
 ---
-<Base title={t('subjectIndex.title')} description={t('subjectIndex.description')} path="/subject-index/" jsonLd={[breadcrumbLd(crumbs)]}>
+<Base title={t('subjectIndex.title')} description={t('subjectIndex.description')} path="/subject-index/" jsonLd={[subjectIndexLd(t('subjectIndex.h1'), t('subjectIndex.description'), PDF), breadcrumbLd(crumbs)]}>
   <div class="wrap">
     <Breadcrumbs items={[{ name: t('nav.home'), href: '/' }, { name: t('nav.subjectIndex') }]} />
     <div class="page-head prose">
@@ -22,6 +23,17 @@ const crumbs = [{ name: t('nav.home'), path: '/' }, { name: t('nav.subjectIndex'
       </div>
       <p class="small">{t('subjectIndex.fileNote')}</p>
     </div>
+    <section class="section idx-browse" aria-labelledby="browse-h">
+      <h2 id="browse-h">{t('subjectIndex.browseTitle')}</h2>
+      <p>{t('subjectIndex.browseNote')}</p>
+      <nav aria-label={t('subjectIndex.browseLabel')}>
+        <ul class="idx-letters idx-letters--big">
+          {letterCounts.map((l) => (
+            <li><a href={letterPath(l)}><span class="idx-letters__l">{l.letter}</span> <small>({l.count})</small></a></li>
+          ))}
+        </ul>
+      </nav>
+    </section>
     <section class="section" aria-labelledby="emb-h">
       <h2 id="emb-h" class="visually-hidden">{t('subjectIndex.embedTitle')}</h2>
       <object class="pdf-embed" data={`${PDF}#view=FitH`} type="application/pdf" aria-label={t('subjectIndex.embedTitle')}>

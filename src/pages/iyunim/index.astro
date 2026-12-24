@@ -4,12 +4,12 @@ import Cover from '../../components/Cover.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { useTranslations } from '../../i18n';
 import { iyunim, volumes, bookPath, bookOfVolume } from '../../lib/books';
-import { breadcrumbLd } from '../../lib/schema';
+import { breadcrumbLd, iyunimLd } from '../../lib/schema';
 
 const t = useTranslations();
 const crumbs = [{ name: t('nav.home'), path: '/' }, { name: t('nav.iyunim'), path: '/iyunim/' }];
 ---
-<Base title={t('iyunim.title')} description={t('iyunim.description')} path="/iyunim/" jsonLd={[breadcrumbLd(crumbs)]}>
+<Base title={t('iyunim.title')} description={t('iyunim.description')} path="/iyunim/" jsonLd={[iyunimLd(t('iyunim.h1'), t('iyunim.description')), breadcrumbLd(crumbs)]}>
   <div class="wrap">
     <Breadcrumbs items={[{ name: t('nav.home'), href: '/' }, { name: t('nav.iyunim') }]} />
     <div class="page-head prose iyunim-page">

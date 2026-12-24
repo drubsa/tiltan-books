@@ -1,0 +1,108 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { useTranslations } from '../../i18n';
+import { breadcrumbLd, subjectLetterLd } from '../../lib/schema';
+import { LETTERS, letterCounts, letterPath, entriesOf, SUBJECT_PDF } from '../../lib/subject-index';
+
+export function getStaticPaths() {
+  return LETTERS.map((info, i) => ({
+    params: { letter: info.slug },
+    props: { info, prev: LETTERS[i - 1] ?? null, next: LETTERS[i + 1] ?? null },
+  }));
+}
+const { info, prev, next } = Astro.props;
+const t = useTranslations();
+const L = info.letter;
+const entries = entriesOf(L);
+const n = entries.length;
+const path = letterPath(info);
+
+// Meta description: letter, entry count, and as many sample headings as fit in 160 chars.
+const heads = entries.map((e) => e.head.trim()).filter((h, i, a) => h && !/[-–]$/.test(h) && a.indexOf(h) === i);
+const descWith = (k: number) => t('subjectLetter.description', { l: L, n, sample: heads.slice(0, k).join(', ') });
+const fitK = [4, 3, 2, 1].find((k) => descWith(k).length <= 160);
+const description = fitK ? descWith(fitK) : t('subjectLetter.descriptionShort', { l: L, n });
+
+const pageName = t('subjectLetter.h1', { l: L });
+const crumbs = [
+  { name: t('nav.home'), path: '/' },
+  { name: t('nav.subjectIndex'), path: '/subject-index/' },
+  { name: t('subjectLetter.crumb', { l: L }), path },
+];
+---
+<Base title={t('subjectLetter.title', { l: L })} description={description} path={path} jsonLd={[subjectLetterLd(path, pageName, description), breadcrumbLd(crumbs)]}>
+  <div class="wrap">
+    <Breadcrumbs items={[
+      { name: t('nav.home'), href: '/' },
+      { name: t('nav.subjectIndex'), href: '/subject-index/' },
+      { name: t('subjectLetter.crumb', { l: L }) },
+    ]} />
+    <div class="page-head">
+      <h1>{pageName}</h1>
+      <p class="lead">{t('subjectLetter.lead', { l: L, n })}</p>
+    </div>
+
+    <nav aria-label={t('subjectLetter.lettersLabel')}>
+      <ul class="idx-letters">
+        {letterCounts.map((l) => (
+          <li><a href={letterPath(l)} aria-current={l.slug === info.slug ? 'page' : undefined}><span class="idx-letters__l">{l.letter}</span></a></li>
+        ))}
+      </ul>
+    </nav>
+    <p class="small"><a href={SUBJECT_PDF} download>{t('subjectLetter.pdfLink')}</a></p>
+
+    <!-- Hidden until the script runs; without JS every entry is simply listed. -->
+    <div class="search" id="isearch" hidden>
+      <label for="iq">{t('subjectLetter.searchLabel')}</label>
+      <input type="search" id="iq" placeholder={t('subjectLetter.searchPlaceholder')} autocomplete="off" />
+    </div>
+    <p class="count" id="icount" role="status" aria-live="polite" data-tpl={t('subjectLetter.shown', { n: '{n}', total: '{total}' })} data-total={n}></p>
+
+    <div class="idx-list" id="idx-list">
+      {entries.map((e) => (
+        <article class="idx-entry" id={e.id}>
+          <h2>{e.head}</h2>
+          {e.blocks.map((b) =>
+            b.kind === 'p' ? <p>{b.text}</p>
+            : b.kind === 'ref' ? <p class="idx-ref">{b.text}</p>
+            : b.kind === 'title' ? <p class="idx-title">{b.text}</p>
+            : <p class="idx-xref">{b.text}</p>
+          )}
+        </article>
+      ))}
+    </div>
+    <p id="iempty" hidden>{t('subjectLetter.empty')}</p>
+
+    <nav class="series-nav" aria-label={t('subjectLetter.navLabel')}>
+      {prev ? <a class="btn btn--ghost" href={letterPath(prev)} rel="prev">→ {t('subjectLetter.prev')} ({prev.letter}׳)</a> : <span />}
+      {next ? <a class="btn btn--ghost" href={letterPath(next)} rel="next">{t('subjectLetter.next')} ({next.letter}׳) ←</a> : <span />}
+    </nav>
+    <p><a href="/subject-index/">{t('subjectLetter.backToIndex')} ←</a></p>
+  </div>
+</Base>
+
+<script>
+  const list = document.getElementById('idx-list')!;
+  const entries = [...list.querySelectorAll<HTMLElement>('.idx-entry')];
+  const box = document.getElementById('isearch')!;
+  const q = document.getElementById('iq') as HTMLInputElement;
+  const countEl = document.getElementById('icount')!;
+  const empty = document.getElementById('iempty')!;
+  const tpl = countEl.dataset.tpl!;
+  const total = countEl.dataset.total!;
+  const text = entries.map((e) => (e.textContent ?? '').toLowerCase());
+  box.hidden = false;
+  function apply() {
+    const needle = q.value.trim().toLowerCase();
+    let n = 0;
+    entries.forEach((e, i) => {
+      const show = !needle || text[i].includes(needle);
+      e.hidden = !show;
+      if (show) n++;
+    });
+    countEl.textContent = needle ? tpl.replace('{n}', String(n)).replace('{total}', total) : '';
+    empty.hidden = n > 0;
+  }
+  q.addEventListener('input', apply);
+</script>

@@ -435,3 +435,22 @@ table.index { border-collapse: collapse; width: 100%; font-size: 1rem; }
 .form-status { margin: 0; padding: 0.7rem 1rem; border-radius: var(--radius); border-inline-start: 5px solid var(--earth); background: var(--earth-soft); }
 .form-status.ok { color: var(--teal); border-color: var(--teal); background: #e3f0ef; }
 .form-status.err { color: #7a3a14; border-color: #c9772e; background: #fbefe2; }
+
+/* Subject index: letter bar + entries */
+.idx-letters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1rem 0; padding: 0; list-style: none; }
+.idx-letters a { display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; min-width: 44px; min-height: 44px; padding: 0.3rem 0.7rem; border: 1.5px solid var(--edge); border-radius: var(--radius); background: var(--paper); color: var(--teal); text-decoration: none; }
+.idx-letters a:hover { background: var(--sand); }
+.idx-letters a[aria-current='page'] { background: var(--teal); color: #fff; border-color: var(--teal); }
+.idx-letters__l { font-family: var(--font-head); font-size: 1.15rem; }
+.idx-letters small { color: var(--muted); font-size: 0.85rem; }
+.idx-letters--big a { padding: 0.4rem 0.9rem; }
+.idx-list { display: grid; gap: 1rem; margin-block: 1.25rem 2rem; }
+.idx-entry { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.25rem; overflow-wrap: anywhere; scroll-margin-top: calc(var(--header-h) + 1rem); }
+.idx-entry[hidden] { display: none; }
+.idx-entry h2 { font-size: 1.3rem; margin: 0 0 0.5rem; color: var(--teal); }
+.idx-entry p { margin: 0 0 0.6rem; max-width: 46rem; }
+.idx-entry .idx-title { font-weight: 700; color: var(--earth); }
+.idx-entry .idx-ref { font-size: 0.95rem; color: var(--teal); border-inline-start: 3px solid var(--tan); padding-inline-start: 0.6rem; margin-bottom: 1rem; }
+.idx-entry .idx-xref { color: var(--muted); font-style: italic; }
+.idx-entry > :last-child { margin-bottom: 0; }
+.chip--link { display: inline-flex; align-items: center; text-decoration: none; }

@@ -1,0 +1,43 @@
+---
+import Base from '../../../layouts/Base.astro';
+import BookCard from '../../../components/BookCard.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Rich from '../../../components/Rich.astro';
+import { useTranslations } from '../../../i18n';
+import { CATEGORY_ORDER, booksOfCategory, categoryPath, tip, type CategoryKey } from '../../../lib/books';
+import { breadcrumbLd, categoryLd } from '../../../lib/schema';
+
+export function getStaticPaths() {
+  return CATEGORY_ORDER.map((slug) => ({ params: { slug }, props: { slug } }));
+}
+const { slug } = Astro.props as { slug: CategoryKey };
+const t = useTranslations();
+const name = t(`categories.${slug}.name`);
+const list = booksOfCategory(slug);
+const others = CATEGORY_ORDER.filter((k) => k !== slug);
+const description = t(`categories.${slug}.metaDescription`);
+const path = categoryPath(slug);
+const crumbs = [{ name: t('nav.home'), path: '/' }, { name: t('nav.books'), path: '/books/' }, { name, path }];
+---
+<Base title={t(`categories.${slug}.title`)} description={description} path={path} jsonLd={[categoryLd(slug, name, description, list), breadcrumbLd(crumbs)]}>
+  <div class="wrap">
+    <Breadcrumbs items={[{ name: t('nav.home'), href: '/' }, { name: t('nav.books'), href: '/books/' }, { name }]} />
+    <div class="page-head">
+      <h1>{name}</h1>
+      <Rich tag="p" class="lead" text={t(`categories.${slug}.blurb`)} />
+      <p class="count">{list.length === 1 ? t('categoryPage.countOne') : t('categoryPage.count', { n: list.length })}</p>
+    </div>
+
+    <div class="grid">
+      {list.map((b) => <BookCard book={b} headingLevel="h2" tooltip={tip(b.description)} />)}
+    </div>
+
+    <nav class="section" aria-label={t('categoryPage.otherLabel')}>
+      <h2>{t('categoryPage.otherTitle')}</h2>
+      <ul class="filters">
+        {others.map((k) => <li><a class="chip chip--link" href={categoryPath(k)}>{t(`categories.${k}.name`)}</a></li>)}
+        <li><a class="chip chip--link" href="/books/">{t('categoryPage.allBooksLink')}</a></li>
+      </ul>
+    </nav>
+  </div>
+</Base>

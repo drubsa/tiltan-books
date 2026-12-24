@@ -48,3 +48,16 @@ export function related(b: Book, max = 4): Book[] {
 }
 export const bookPath = (b: Book) => `/books/${b.slug}/`;
 export const priceFmt = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2));
+export const categoryPath = (k: CategoryKey) => `/books/category/${k}/`;
+export const booksOfCategory = (k: CategoryKey) => books.filter((b) => catKey(b) === k);
+
+const PLACEHOLDER = 'תיאור הספר יתווסף בקרוב.';
+/** Short hover-tooltip text for a book card (undefined when there is no real description). */
+export function tip(d: string | undefined): string | undefined {
+  const s = (d ?? '').replace(/\s+/g, ' ').trim();
+  if (!s || s === PLACEHOLDER) return undefined;
+  if (s.length <= 200) return s;
+  const cut = s.slice(0, 200);
+  const i = cut.lastIndexOf(' ');
+  return cut.slice(0, i > 120 ? i : 200).replace(/[\s,.;:!?\-–]+$/, '') + '…';
+}

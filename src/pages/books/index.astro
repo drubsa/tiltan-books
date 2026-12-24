@@ -3,21 +3,12 @@ import Base from '../../layouts/Base.astro';
 import BookCard from '../../components/BookCard.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { useTranslations } from '../../i18n';
-import { books, CATEGORY_ORDER, catKey, bookPath } from '../../lib/books';
+import { books, CATEGORY_ORDER, catKey, bookPath, tip } from '../../lib/books';
 import { breadcrumbLd } from '../../lib/schema';
 import { SITE } from '../../config';
 
 const t = useTranslations();
 const counts = Object.fromEntries(CATEGORY_ORDER.map((k) => [k, books.filter((b) => catKey(b) === k).length]));
-const PLACEHOLDER = 'תיאור הספר יתווסף בקרוב.';
-function tip(d: string | undefined): string | undefined {
-  const s = (d ?? '').replace(/\s+/g, ' ').trim();
-  if (!s || s === PLACEHOLDER) return undefined;
-  if (s.length <= 200) return s;
-  const cut = s.slice(0, 200);
-  const i = cut.lastIndexOf(' ');
-  return cut.slice(0, i > 120 ? i : 200).replace(/[\s,.;:!?\-–]+$/, '') + '…';
-}
 const crumbs = [{ name: t('nav.home'), path: '/' }, { name: t('nav.books'), path: '/books/' }];
 const itemList = {
   '@context': 'https://schema.org', '@type': 'ItemList', name: t('catalog.h1'),

@@ -4,7 +4,7 @@ import BookCard from '../components/BookCard.astro';
 import Cover from '../components/Cover.astro';
 import Rich from '../components/Rich.astro';
 import { useTranslations } from '../i18n';
-import { bookById, bookOfVolume, CATEGORY_ORDER } from '../lib/books';
+import { bookById, bookOfVolume, CATEGORY_ORDER, categoryPath } from '../lib/books';
 import { organizationLd, websiteLd } from '../lib/schema';
 import { SITE } from '../config';
 
@@ -50,7 +50,7 @@ const fanAngles = [20, 12, 4, -4, -12, -20]; // volume 1 on the right (RTL readi
         <p class="lead">{t('home.seriesLead')}</p>
         <a class="btn" href="/iyunim/">{t('home.seriesCta')}</a>
       </div>
-      <a class="fan" href="/books/?c=esoteric" aria-label={t('home.fanLabel')}>
+      <a class="fan" href={categoryPath('esoteric')} aria-label={t('home.fanLabel')}>
         <span class="fan__stage" aria-hidden="true">
           {fanVolumes.map((v, i) => (
             <span class="fan__item" style={`--a:${fanAngles[i]}deg;--z:${i}`}>
@@ -66,7 +66,7 @@ const fanAngles = [20, 12, 4, -4, -12, -20]; // volume 1 on the right (RTL readi
       <h2 id="cats-h">{t('home.categoriesTitle')}</h2>
       <div class="cat-grid">
         {CATEGORY_ORDER.map((k) => (
-          <a class="cat-tile" href={`/books/?c=${k}`}>
+          <a class="cat-tile" href={categoryPath(k)}>
             <strong>{t(`categories.${k}.name`)}</strong>
             <Rich text={t(`categories.${k}.blurb`)} />
           </a>

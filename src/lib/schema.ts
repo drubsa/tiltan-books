@@ -1,6 +1,6 @@
 import { SITE } from '../config';
-import type { Book } from './books';
-import { bookPath } from './books';
+import type { Book, CategoryKey } from './books';
+import { bookPath, categoryPath, volumes } from './books';
 
 const abs = (p: string) => new URL(p, SITE.url).href;
 export const publisher = { '@type': 'Organization', '@id': abs('/#organization'), name: 'תלתן', alternateName: 'Tiltan Books' };
@@ -55,5 +55,86 @@ export function bookLd(b: Book, description: string, imageUrl: string) {
       itemCondition: 'https://schema.org/NewCondition',
       seller: publisher,
     },
+  };
+}
+
+const steiner = { '@type': 'Person', name: 'רודולף שטיינר', alternateName: 'Rudolf Steiner' };
+
+export function categoryLd(key: CategoryKey, name: string, description: string, list: Book[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': abs(categoryPath(key)) + '#page',
+    url: abs(categoryPath(key)),
+    name,
+    description,
+    inLanguage: 'he',
+    isPartOf: { '@type': 'WebSite', url: abs('/') },
+    publisher: { '@id': abs('/#organization') },
+    mainEntity: {
+      '@type': 'ItemList',
+      name,
+      numberOfItems: list.length,
+      itemListElement: list.map((b, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(bookPath(b)), name: b.title })),
+    },
+  };
+}
+
+export function iyunimLd(name: string, description: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    url: abs('/iyunim/'),
+    name,
+    description,
+    inLanguage: 'he',
+    publisher: { '@id': abs('/#organization') },
+    mainEntity: {
+      '@type': 'BookSeries',
+      '@id': abs('/iyunim/') + '#series',
+      name: 'עיונים אזוטריים',
+      url: abs('/iyunim/'),
+      inLanguage: 'he',
+      author: steiner,
+      translator: { '@type': 'Person', name: 'אלישע אבשלום' },
+      publisher,
+      numberOfItems: volumes.length,
+      hasPart: volumes.map((v) => ({ '@type': 'Book', '@id': abs(bookPath(v)) + '#book', url: abs(bookPath(v)), name: v.title, position: v.volume, inLanguage: 'he' })),
+    },
+  };
+}
+
+export function subjectIndexLd(name: string, description: string, pdfPath: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    url: abs('/subject-index/'),
+    name,
+    description,
+    inLanguage: 'he',
+    publisher: { '@id': abs('/#organization') },
+    mainEntity: {
+      '@type': 'DigitalDocument',
+      name,
+      url: abs(pdfPath),
+      encodingFormat: 'application/pdf',
+      inLanguage: 'he',
+      author: steiner,
+      publisher,
+    },
+  };
+}
+
+export function subjectLetterLd(path: string, name: string, description: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    url: abs(path),
+    name,
+    description,
+    inLanguage: 'he',
+    isPartOf: { '@type': 'WebPage', url: abs('/subject-index/') },
+    author: steiner,
+    publisher: { '@id': abs('/#organization') },
   };
 }
