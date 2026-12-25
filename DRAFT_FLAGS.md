@@ -58,7 +58,7 @@ Everything not marked below is copied from the old site (audit pages/catalog) or
 
 ## 4. Low-resolution covers (shown at natural size, not upscaled)
 
-26 of 50 covers are narrower than 500px (mostly 300×400). Re-scan or request originals from the publisher.
+25 of 50 covers are narrower than 500px (mostly 300×400). Re-scan or request originals from the publisher.
 
 - יסודות ההוראה והחינוך בבית ספר ולדורף — 300×400 (p99304458.jpg)
 - החינוך המרפא — 300×400 (p99315064.jpg)
@@ -83,7 +83,6 @@ Everything not marked below is copied from the old site (audit pages/catalog) or
 - משימתן של נפשות העמים — 300×400 (p116120084.jpg)
 - משפטים מנחים אנתרופוסופיים — 353×502 (p680701581.jpg)
 - אנתרופוסופיה מן המסד — 300×400 (p99404696.jpg)
-- התגלויות הקארמה באדם ובעולם — 300×400 (p99404629.jpg)
 - מן הרשימות האקשיות — 439×705 (p99406667.png)
 - מדיטציות ואמרות התבוננות — 300×400 (p99708666.jpg)
 
