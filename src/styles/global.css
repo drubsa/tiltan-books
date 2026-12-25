@@ -319,6 +319,10 @@ table.index { border-collapse: collapse; width: 100%; font-size: 1rem; }
 .note { background: var(--earth-soft); border-inline-start: 5px solid var(--earth); padding: 0.75rem 1rem; border-radius: var(--radius); font-size: 1rem; }
 .contact-grid { display: grid; gap: 2rem; }
 @media (min-width: 52rem) { .contact-grid { grid-template-columns: 1fr 1.3fr; } }
+.contact-page { padding-block: 2.75rem 2.5rem; }
+.contact-page h1, .contact-page h2 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.2; margin-block: 0 0.6em; }
+.contact-page .lead { margin-block: 0 1.5rem; }
+@media (max-width: 51.99rem) { .contact-page { padding-block-start: 1.5rem; gap: 2.5rem; } }
 .contact-list { font-size: 1.2rem; display: grid; gap: 0.6rem; }
 
 /* Prose */

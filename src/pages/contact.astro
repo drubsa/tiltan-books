@@ -12,9 +12,10 @@ const wa = `https://wa.me/${SITE.phoneIntl.replace('+', '')}`;
 <Base title={t('contact.title')} description={t('contact.description')} path="/contact/" jsonLd={[breadcrumbLd(crumbs)]}>
   <div class="wrap">
     <Breadcrumbs items={[{ name: t('nav.home'), href: '/' }, { name: t('nav.contact') }]} />
-    <div class="page-head"><h1>{t('contact.h1')}</h1><p class="lead">{t('contact.lead')}</p></div>
-    <div class="contact-grid section">
+    <div class="contact-grid contact-page">
       <div>
+        <h1>{t('contact.h1')}</h1>
+        <p class="lead">{t('contact.lead')}</p>
         <ul class="plain contact-list">
           <li><strong>{t('contact.email')}:</strong> <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
           <li><strong>{t('contact.phone')}:</strong> <a href={`tel:${SITE.phoneIntl}`} dir="ltr">{SITE.phone}</a></li>
