@@ -1,12 +1,13 @@
 import { readJson, send } from '../_lib/http.js';
 import { priceCart } from '../_lib/catalog.js';
 import { validateCustomer } from '../_lib/customer.js';
-import { recordOrderSafe } from '../_lib/orders-store.js';
+import { bindRequest, recordOrderSafe } from '../_lib/orders-store.js';
 import { sendOrderEmails, newOrderNumber } from '../_lib/send-order-email.js';
 
 const METHODS = new Set(['bank_transfer', 'other']);
 
 export default async function handler(req, res) {
+  bindRequest(req);
   const body = await readJson(req, res);
   if (!body) return;
   if (body.website) return send(res, 200, { ok: true, orderNumber: newOrderNumber(), totalIls: 0 }); // honeypot

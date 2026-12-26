@@ -1,13 +1,14 @@
 import { readJson, send } from '../_lib/http.js';
 import { priceCart, fmtIls } from '../_lib/catalog.js';
 import { validateCustomer } from '../_lib/customer.js';
-import { recordOrderSafe } from '../_lib/orders-store.js';
+import { bindRequest, recordOrderSafe } from '../_lib/orders-store.js';
 import { sendOrderEmails } from '../_lib/send-order-email.js';
 import { paypalConfigured, accessToken, paypalFetch } from '../_lib/paypal.js';
 
 const done = new Set(); // per-instance guard against double processing; PayPal itself also refuses a second capture
 
 export default async function handler(req, res) {
+  bindRequest(req);
   const body = await readJson(req, res);
   if (!body) return;
   if (!paypalConfigured()) return send(res, 503, { error: 'paypal_not_configured' });

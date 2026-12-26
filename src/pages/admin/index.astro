@@ -104,7 +104,10 @@ const cfg = { thumbs, categories: Object.keys(CATEGORY_KEYS) };
         <div class="field"><label for="f_desc">תיאור</label><textarea id="f_desc" rows="8" maxlength="5000"></textarea></div>
         <div class="field">
           <label for="f_cover">תמונת כריכה <span id="coverReq" class="muted"></span></label>
-          <div class="coverbox"><img id="coverPrev" alt="" /><input id="f_cover" type="file" accept="image/jpeg,image/png,image/webp" /></div>
+          <div class="coverbox"><img id="coverPrev" alt="" />
+            <input id="f_cover" class="sr-file" type="file" accept="image/jpeg,image/png,image/webp" />
+            <label for="f_cover" class="btn btn--ghost filebtn" id="coverBtn">בחירת קובץ</label>
+            <span id="coverName" class="muted" aria-live="polite">לא נבחר קובץ</span></div>
           <small class="muted">JPG / PNG / WebP, עד 3MB</small>
         </div>
         <p id="formMsg" class="msg" role="status" hidden></p>
@@ -171,9 +174,15 @@ const cfg = { thumbs, categories: Object.keys(CATEGORY_KEYS) };
   .tablewrap { overflow-x:auto; }
   table.orders { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); font-size:.95rem; }
   .orders th { background:#ede8d8; color:var(--head); text-align:right; padding:.5rem .6rem; font-weight:400; white-space:nowrap; }
-  .orders td { padding:.5rem .6rem; border-top:1px solid var(--line); vertical-align:top; }
+  .orders td { padding:.65rem .75rem; border-top:1px solid var(--line); vertical-align:top; }
   .orders tr.o { cursor:pointer; }
   .orders tr.o:hover td { background:#faf6e8; }
+  .orders tr.o[aria-expanded="true"] td { background:#f4eed8; }
+  .orders .chev { display:inline-block; color:var(--btn-d); margin-inline-end:.4rem; font-size:.8rem; transition:transform .15s; }
+  .orders tr.o[aria-expanded="true"] .chev { transform:rotate(-90deg); }
+  .orders .phone { direction:ltr; unicode-bidi:isolate; text-align:right; white-space:nowrap; }
+  .orders .date { white-space:nowrap; }
+  .orders select { cursor:pointer; }
   .orders .num { direction:ltr; text-align:right; white-space:nowrap; }
   .orders .tot { color:var(--price); white-space:nowrap; }
   .orders select { width:auto; min-height:2.1rem; padding:.2rem .4rem; }
@@ -194,7 +203,10 @@ const cfg = { thumbs, categories: Object.keys(CATEGORY_KEYS) };
   .row2 { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; }
   .coverbox { display:flex; gap:.75rem; align-items:center; flex-wrap:wrap; }
   .coverbox img { width:72px; height:96px; object-fit:cover; background:var(--line); }
-  .coverbox input { flex:1 1 12rem; width:auto; }
+  .sr-file { position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; pointer-events:none; }
+  .filebtn { display:inline-flex; align-items:center; margin:0; font-size:1rem; }
+  .sr-file:focus-visible + .filebtn { outline:3px solid #1f5fbf; outline-offset:1px; }
+  #coverName { overflow-wrap:anywhere; flex:1 1 8rem; }
   .drawer__foot { display:flex; gap:.75rem; align-items:center; flex-wrap:wrap; position:sticky; bottom:-1rem; background:var(--card); padding:.75rem 0; border-top:1px solid var(--line); }
   @media (max-width:760px) {
     .counters { grid-template-columns:repeat(2,1fr); }
@@ -206,6 +218,7 @@ const cfg = { thumbs, categories: Object.keys(CATEGORY_KEYS) };
     .orders tr.o td { border:0; padding:.15rem 0; display:flex; gap:.5rem; justify-content:space-between; }
     .orders tr.o td::before { content:attr(data-l); color:var(--muted); flex:none; }
     .orders tr.o td > * { text-align:left; }
+    .orders .phone { text-align:left; }
     .orders tr.d td { border:1px solid var(--line); border-top:0; padding:.6rem; }
     .row2 { grid-template-columns:1fr; }
   }

@@ -107,7 +107,7 @@
     $('f_desc').value = b ? b.description || '' : '';
     $('f_slug').value = '';
     $('slugField').hidden = Boolean(b);
-    $('f_cover').value = '';
+    $('f_cover').value = ''; $('coverName').textContent = 'לא נבחר קובץ';
     $('coverReq').textContent = b ? '(להחלפה בלבד)' : '(חובה)';
     const src = b ? thumbOf(b) : '';
     $('coverPrev').src = src || 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
@@ -146,9 +146,10 @@
   }
   $('f_cover').addEventListener('change', async () => {
     const f = $('f_cover').files[0]; pendingCover = null;
+    $('coverName').textContent = f ? f.name : 'לא נבחר קובץ';
     if (!f) return;
     try { pendingCover = await readCover(f); $('coverPrev').src = pendingCover; setMsg(''); }
-    catch (e) { $('f_cover').value = ''; setMsg(errText(e.message)); }
+    catch (e) { $('f_cover').value = ''; $('coverName').textContent = 'לא נבחר קובץ'; setMsg(errText(e.message)); }
   });
 
   $('bookForm').addEventListener('submit', async (e) => {
@@ -264,10 +265,10 @@
       const isOpen = open.has(o.orderNumber);
       const row = h('tr', { class: 'o', tabindex: 0, 'aria-expanded': String(isOpen), onclick: () => { open.has(o.orderNumber) ? open.delete(o.orderNumber) : open.add(o.orderNumber); renderOrders(); },
         onkeydown: (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === row) { e.preventDefault(); row.click(); } } },
-        h('td', { 'data-l': 'תאריך', text: fmtDate(o.createdAt) }),
+        h('td', { 'data-l': 'תאריך', class: 'date' }, h('span', { class: 'chev', 'aria-hidden': 'true', text: '◀' }), fmtDate(o.createdAt)),
         h('td', { 'data-l': 'מס׳ הזמנה', class: 'num', text: o.orderNumber }),
         h('td', { 'data-l': 'לקוח', text: c.name || '' }),
-        h('td', { 'data-l': 'טלפון', class: 'ltr', text: c.phone || '' }),
+        h('td', { 'data-l': 'טלפון', class: 'phone', dir: 'ltr', text: c.phone || '' }),
         h('td', { 'data-l': 'פריטים', text: itemsSummary(o) }),
         h('td', { 'data-l': 'סה״כ', class: 'tot', text: shekel(o.total) }),
         h('td', { 'data-l': 'תשלום' }, h('span', { text: METHOD[o.paymentMethod] || o.paymentMethod }), ' ', h('span', { class: 'st' + (o.paymentStatus === 'paid' ? '' : ' st--pending'), text: PAYST[o.paymentStatus] || '' })),

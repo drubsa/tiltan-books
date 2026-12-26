@@ -1,6 +1,6 @@
 import { readJson, send } from '../_lib/http.js';
 import { guard } from '../_lib/admin-auth.js';
-import { storageConfigured, listOrders, updateOrder, saveNewOrder, buildOrder, STATUSES } from '../_lib/orders-store.js';
+import { bindRequest, storageConfigured, listOrders, updateOrder, saveNewOrder, buildOrder, STATUSES } from '../_lib/orders-store.js';
 import { priceCart } from '../_lib/catalog.js';
 import { newOrderNumber } from '../_lib/send-order-email.js';
 
@@ -9,6 +9,7 @@ const METHODS = ['paypal', 'bank_transfer', 'other'];
 const clean = (v, max, multi = false) => (typeof v === 'string' ? v.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').replace(multi ? /[ \t]+/g : /\s+/g, ' ').trim().slice(0, max) : '');
 
 export default async function handler(req, res) {
+  bindRequest(req);
   const mutating = req.method !== 'GET';
   if (!guard(req, res, { mutating })) return;
   if (!storageConfigured()) {
