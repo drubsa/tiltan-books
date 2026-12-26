@@ -1,0 +1,212 @@
+---
+// Back office (/admin/). Standalone page: no site chrome, noindex. All data comes from /api/admin/* after login.
+import '@fontsource/varela-round/hebrew-400.css';
+import '@fontsource/varela-round/latin-400.css';
+import { getImage } from 'astro:assets';
+import logo from '../../assets/brand/logo_tiltan.png';
+import { CATEGORY_KEYS } from '../../lib/books';
+
+// cover filename -> small optimized thumbnail URL (covers are public anyway)
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/covers/*.{jpg,png,webp}', { eager: true });
+const thumbs: Record<string, string> = {};
+for (const [path, mod] of Object.entries(files)) {
+  const img = await getImage({ src: mod.default, width: 96, format: 'webp', quality: 70 });
+  thumbs[path.split('/').pop()!] = img.src;
+}
+const logoImg = await getImage({ src: logo, width: 240, format: 'webp' });
+const cfg = { thumbs, categories: Object.keys(CATEGORY_KEYS) };
+---
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>ניהול האתר – תלתן הוצאה לאור</title>
+    <meta name="theme-color" content="#f6f0de" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="top__in">
+        <img src={logoImg.src} alt="תלתן" width="120" height="48" class="logo" />
+        <span class="top__title">ניהול האתר</span>
+        <button id="logout" class="btn btn--ghost" hidden>יציאה</button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section id="login" class="card login" hidden>
+        <h1>כניסה לניהול</h1>
+        <form id="loginForm" autocomplete="on">
+          <label for="pw">סיסמה</label>
+          <input id="pw" type="password" autocomplete="current-password" required />
+          <p id="loginMsg" class="msg msg--err" role="alert" hidden></p>
+          <button class="btn" type="submit">כניסה</button>
+        </form>
+      </section>
+
+      <section id="app" hidden>
+        <div class="tabs" role="tablist">
+          <button role="tab" id="tab-books" aria-selected="true" aria-controls="panel-books">ספרים</button>
+          <button role="tab" id="tab-orders" aria-selected="false" aria-controls="panel-orders">הזמנות</button>
+        </div>
+
+        <div id="panel-books" role="tabpanel" aria-labelledby="tab-books">
+          <p id="booksBanner" class="notice" hidden></p>
+          <div class="toolbar">
+            <input id="bookSearch" type="search" placeholder="חיפוש ספר…" aria-label="חיפוש ספר" />
+            <select id="bookCat" aria-label="סינון לפי קטגוריה"><option value="">כל הקטגוריות</option></select>
+            <button id="newBook" class="btn">+ ספר חדש</button>
+          </div>
+          <p id="bookCount" class="muted"></p>
+          <ul id="bookList" class="books"></ul>
+        </div>
+
+        <div id="panel-orders" role="tabpanel" aria-labelledby="tab-orders" hidden>
+          <p id="ordersBanner" class="notice" hidden></p>
+          <div id="ordersBody">
+            <div class="counters" id="counters"></div>
+            <div class="toolbar">
+              <div class="pills" id="statusPills" role="group" aria-label="סינון לפי סטטוס"></div>
+              <input id="orderSearch" type="search" placeholder="חיפוש: שם, דוא״ל, טלפון, מספר הזמנה" aria-label="חיפוש הזמנות" />
+              <button id="exportCsv" class="btn btn--ghost">ייצוא לאקסל (CSV)</button>
+            </div>
+            <p id="orderCount" class="muted"></p>
+            <div class="tablewrap">
+              <table id="ordersTable" class="orders">
+                <thead><tr><th>תאריך</th><th>מס׳ הזמנה</th><th>לקוח</th><th>טלפון</th><th>פריטים</th><th>סה״כ</th><th>תשלום</th><th>סטטוס</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="scrim" hidden></div>
+    <aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+      <form id="bookForm" novalidate>
+        <div class="drawer__head">
+          <h2 id="drawerTitle">עריכת ספר</h2>
+          <button type="button" class="btn btn--ghost" id="drawerClose" aria-label="סגירה">✕</button>
+        </div>
+        <div class="field"><label for="f_title">שם הספר</label><input id="f_title" maxlength="200" required /></div>
+        <div class="row2">
+          <div class="field"><label for="f_price">מחיר (₪)</label><input id="f_price" type="number" min="0" max="10000" step="0.5" inputmode="decimal" required /></div>
+          <div class="field"><label for="f_pages">עמודים</label><input id="f_pages" type="number" min="1" step="1" inputmode="numeric" /></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="f_ga">GA</label><input id="f_ga" maxlength="20" dir="ltr" placeholder="GA 293" /></div>
+          <div class="field"><label for="f_cat">קטגוריה</label><select id="f_cat" required></select></div>
+        </div>
+        <div class="field" id="slugField" hidden><label for="f_slug">כתובת באנגלית (אופציונלי)</label><input id="f_slug" maxlength="80" dir="ltr" placeholder="my-book-title" /><small class="muted">אותיות לועזיות קטנות, ספרות ומקפים בלבד</small></div>
+        <div class="field"><label for="f_desc">תיאור</label><textarea id="f_desc" rows="8" maxlength="5000"></textarea></div>
+        <div class="field">
+          <label for="f_cover">תמונת כריכה <span id="coverReq" class="muted"></span></label>
+          <div class="coverbox"><img id="coverPrev" alt="" /><input id="f_cover" type="file" accept="image/jpeg,image/png,image/webp" /></div>
+          <small class="muted">JPG / PNG / WebP, עד 3MB</small>
+        </div>
+        <p id="formMsg" class="msg" role="status" hidden></p>
+        <div class="drawer__foot">
+          <button class="btn" type="submit" id="saveBook">שמירה</button>
+          <span class="muted">השינויים יעלו לאתר תוך כדקה</span>
+        </div>
+      </form>
+    </aside>
+
+    <script type="application/json" id="cfg" set:html={JSON.stringify(cfg)}></script>
+    <script is:inline src="/admin-app.js" defer></script>
+  </body>
+</html>
+
+<style is:global>
+  :root { --cream:#f6f0de; --card:#fffdf6; --head:#6b533f; --teal:#104249; --btn:#439ba0; --btn-d:#37858a; --price:#784622; --pill:#dce9b0; --line:#dbd3bf; --ink:#444; --muted:#605e5e; --err:#9b2c1d; --ok:#1f6a3a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--cream); color:var(--ink); font-family:'Varela Round','Arial Hebrew',Arial,system-ui,sans-serif; font-size:1rem; line-height:1.55; }
+  [hidden] { display:none !important; }
+  h1,h2 { color:var(--head); margin:0 0 .75rem; font-weight:400; }
+  .top { background:var(--card); border-bottom:1px solid var(--line); }
+  .top__in { max-width:72rem; margin:0 auto; padding:.5rem 1rem; display:flex; align-items:center; gap:1rem; }
+  .logo { height:44px; width:auto; }
+  .top__title { color:var(--teal); font-size:1.15rem; flex:1; }
+  .wrap { max-width:72rem; margin:0 auto; padding:1rem; }
+  .card { background:var(--card); border:1px solid var(--line); padding:1.25rem; border-radius:4px; }
+  .login { max-width:24rem; margin:3rem auto; }
+  label { display:block; color:var(--head); margin-bottom:.25rem; font-size:.95rem; }
+  input, select, textarea { width:100%; font:inherit; color:var(--ink); background:#fff; border:1px solid #8a7f62; border-radius:3px; padding:.5rem .65rem; min-height:2.5rem; }
+  textarea { resize:vertical; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline:3px solid #1f5fbf; outline-offset:1px; }
+  .btn { font:inherit; background:var(--btn); color:#fff; border:1px solid var(--btn); border-radius:3px; padding:.5rem 1rem; min-height:2.5rem; cursor:pointer; white-space:nowrap; }
+  .btn:hover { background:var(--btn-d); }
+  .btn:disabled { opacity:.55; cursor:default; }
+  .btn--ghost { background:transparent; color:var(--teal); border-color:var(--teal); }
+  .btn--ghost:hover { background:#e8efe9; }
+  .login .btn { margin-top:.75rem; width:100%; }
+  .tabs { display:flex; gap:.25rem; border-bottom:2px solid var(--line); margin-bottom:1rem; }
+  .tabs button { font:inherit; background:none; border:0; padding:.6rem 1.25rem; cursor:pointer; color:var(--muted); border-bottom:3px solid transparent; margin-bottom:-2px; }
+  .tabs button[aria-selected="true"] { color:var(--teal); border-bottom-color:var(--teal); }
+  .toolbar { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin-bottom:.5rem; }
+  .toolbar input[type=search] { flex:1 1 14rem; width:auto; }
+  .toolbar select { width:auto; flex:0 1 13rem; }
+  .muted { color:var(--muted); font-size:.9rem; }
+  .notice { background:#fff4d6; border:1px solid #e3cf8f; padding:.6rem .9rem; border-radius:3px; margin:0 0 .75rem; }
+  .msg { padding:.5rem .75rem; border-radius:3px; margin:.5rem 0; }
+  .msg--err { background:#fbe6e2; color:var(--err); }
+  .msg--ok { background:#e3f1e6; color:var(--ok); }
+  .books { list-style:none; margin:0; padding:0; display:grid; gap:.5rem; }
+  .book { display:grid; grid-template-columns:48px 1fr auto; gap:.75rem; align-items:center; background:var(--card); border:1px solid var(--line); padding:.5rem .75rem; border-radius:3px; cursor:pointer; width:100%; text-align:right; font:inherit; color:inherit; }
+  .book:hover { border-color:var(--btn); }
+  .book img, .thumb0 { width:48px; height:64px; object-fit:cover; background:var(--line); display:block; }
+  .book__t { color:var(--teal); overflow-wrap:anywhere; }
+  .book__m { color:var(--muted); font-size:.85rem; }
+  .book__p { color:var(--price); white-space:nowrap; }
+  .counters { display:grid; grid-template-columns:repeat(4,1fr); gap:.5rem; margin-bottom:.75rem; }
+  .counter { background:var(--card); border:1px solid var(--line); padding:.6rem .75rem; border-radius:3px; }
+  .counter b { display:block; font-size:1.6rem; color:var(--teal); font-weight:400; line-height:1.2; }
+  .counter span { color:var(--muted); font-size:.9rem; }
+  .pills { display:flex; flex-wrap:wrap; gap:.35rem; }
+  .pill { font:inherit; background:#fff; border:1px solid var(--line); border-radius:999px; padding:.3rem .85rem; cursor:pointer; color:var(--ink); }
+  .pill[aria-pressed="true"] { background:var(--pill); border-color:#b9cf7a; color:var(--teal); }
+  .tablewrap { overflow-x:auto; }
+  table.orders { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); font-size:.95rem; }
+  .orders th { background:#ede8d8; color:var(--head); text-align:right; padding:.5rem .6rem; font-weight:400; white-space:nowrap; }
+  .orders td { padding:.5rem .6rem; border-top:1px solid var(--line); vertical-align:top; }
+  .orders tr.o { cursor:pointer; }
+  .orders tr.o:hover td { background:#faf6e8; }
+  .orders .num { direction:ltr; text-align:right; white-space:nowrap; }
+  .orders .tot { color:var(--price); white-space:nowrap; }
+  .orders select { width:auto; min-height:2.1rem; padding:.2rem .4rem; }
+  .st { display:inline-block; padding:.05rem .6rem; border-radius:999px; background:var(--pill); color:var(--teal); font-size:.85rem; white-space:nowrap; }
+  .st--pending { background:#fbe9c9; color:var(--price); }
+  tr.d > td { background:#fbf8ec; }
+  .detail { display:grid; grid-template-columns:repeat(auto-fit,minmax(16rem,1fr)); gap:1rem; }
+  .detail h3 { margin:0 0 .35rem; color:var(--head); font-size:1rem; font-weight:400; }
+  .detail p { margin:0 0 .25rem; overflow-wrap:anywhere; }
+  .detail table { width:100%; border-collapse:collapse; }
+  .detail td { border:0; border-bottom:1px solid var(--line); padding:.25rem .3rem; }
+  .detail textarea { margin-bottom:.4rem; }
+  .ltr { direction:ltr; unicode-bidi:embed; }
+  .drawer { position:fixed; inset-block:0; inset-inline-start:0; width:min(32rem,100%); background:var(--card); border-inline-end:1px solid var(--line); box-shadow:0 0 24px rgba(0,0,0,.2); overflow-y:auto; z-index:20; padding:1rem; }
+  #scrim { position:fixed; inset:0; background:rgba(40,30,20,.4); z-index:10; }
+  .drawer__head { display:flex; justify-content:space-between; align-items:center; }
+  .field { margin-bottom:.75rem; }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; }
+  .coverbox { display:flex; gap:.75rem; align-items:center; flex-wrap:wrap; }
+  .coverbox img { width:72px; height:96px; object-fit:cover; background:var(--line); }
+  .coverbox input { flex:1 1 12rem; width:auto; }
+  .drawer__foot { display:flex; gap:.75rem; align-items:center; flex-wrap:wrap; position:sticky; bottom:-1rem; background:var(--card); padding:.75rem 0; border-top:1px solid var(--line); }
+  @media (max-width:760px) {
+    .counters { grid-template-columns:repeat(2,1fr); }
+    .tablewrap { overflow:visible; }
+    table.orders, .orders tbody, .orders tr, .orders td { display:block; width:100%; }
+    .orders thead { display:none; }
+    table.orders { border:0; background:none; }
+    .orders tr.o { background:var(--card); border:1px solid var(--line); margin-top:.5rem; padding:.4rem .6rem; border-radius:3px; }
+    .orders tr.o td { border:0; padding:.15rem 0; display:flex; gap:.5rem; justify-content:space-between; }
+    .orders tr.o td::before { content:attr(data-l); color:var(--muted); flex:none; }
+    .orders tr.o td > * { text-align:left; }
+    .orders tr.d td { border:1px solid var(--line); border-top:0; padding:.6rem; }
+    .row2 { grid-template-columns:1fr; }
+  }
+</style>

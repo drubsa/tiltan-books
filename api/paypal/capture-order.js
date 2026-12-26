@@ -1,6 +1,7 @@
 import { readJson, send } from '../_lib/http.js';
 import { priceCart, fmtIls } from '../_lib/catalog.js';
 import { validateCustomer } from '../_lib/customer.js';
+import { recordOrderSafe } from '../_lib/orders-store.js';
 import { sendOrderEmails } from '../_lib/send-order-email.js';
 import { paypalConfigured, accessToken, paypalFetch } from '../_lib/paypal.js';
 
@@ -29,6 +30,8 @@ export default async function handler(req, res) {
     }
     if (o.data.status === 'COMPLETED') {
       const cap = pu.payments?.captures?.[0];
+      // Record only if absent (recordOrderSafe skips existing order numbers).
+      await recordOrderSafe({ orderNumber, source: 'paypal', method: 'paypal', paid: true, paypalOrderId: orderId, captureId: cap?.id, customer: v.customer, ...cart });
       return send(res, 200, { ok: true, orderNumber, captureId: cap?.id || null, alreadyCaptured: true });
     }
     if (done.has(orderId)) return send(res, 409, { error: 'already_processing' });
@@ -44,6 +47,8 @@ export default async function handler(req, res) {
       console.log(`[paypal capture ${orderNumber}] not completed status=${r.status} name=${r.data?.name || r.data?.status}`);
       return send(res, 402, { error: 'capture_failed', retryable: r.data?.details?.[0]?.issue === 'INSTRUMENT_DECLINED' });
     }
+
+    await recordOrderSafe({ orderNumber, source: 'paypal', method: 'paypal', paid: true, paypalOrderId: orderId, captureId: cap.id, customer: v.customer, ...cart });
 
     // 3. Notify. Failures here must never fail a paid order.
     try {

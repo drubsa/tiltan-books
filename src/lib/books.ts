@@ -16,7 +16,7 @@ export type CategoryKey = (typeof CATEGORY_KEYS)[keyof typeof CATEGORY_KEYS];
 export const CATEGORY_ORDER: CategoryKey[] = ['spirit', 'foundations', 'waldorf', 'esoteric', 'science'];
 export const catKey = (b: Book): CategoryKey => CATEGORY_KEYS[b.category as keyof typeof CATEGORY_KEYS];
 
-const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/covers/*.{jpg,png}', { eager: true });
+const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/covers/*.{jpg,png,webp}', { eager: true });
 export function coverOf(b: Book): ImageMetadata {
   const hit = Object.entries(covers).find(([p]) => p.endsWith('/' + b.cover));
   if (!hit) throw new Error('cover missing for ' + b.id);

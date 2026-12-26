@@ -2,3 +2,7 @@ node_modules
 site-output
 .astro
 .DS_Store
+.env
+.env.*
+.admin-local/
+.vercel

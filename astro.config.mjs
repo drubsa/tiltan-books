@@ -8,7 +8,7 @@ export default defineConfig({
   build: { format: 'directory' },
   integrations: [
     sitemap({
-      filter: (page) => !/\/(404|cart)\/?$/.test(page),
+      filter: (page) => !/\/(404|cart)\/?$|\/admin(\/|$)/.test(page),
       i18n: { defaultLocale: 'he', locales: { he: 'he-IL' } },
     }),
   ],

@@ -5,6 +5,7 @@ const map = [];
 const add = (from, to) => { if (!map.some((r) => r.from === from)) map.push({ from, to, status: 301 }); };
 const enc = (p) => p.split('/').map((s) => encodeURIComponent(s)).join('/');
 for (const b of books) {
+  if (!b.oldUrl) continue; // books added via /admin have no legacy URL
   const path = decodeURI(new URL(b.oldUrl).pathname); // /online-store/<slug>-p<id>
   const to = `/books/${b.slug}/`;
   add(path, to);
