@@ -24,6 +24,8 @@
     unsupported_image_type: 'סוג קובץ לא נתמך (JPG / PNG / WebP בלבד).', invalid_image: 'קובץ תמונה לא תקין.', book_not_found: 'הספר לא נמצא.',
     github_not_configured: 'עריכת ספרים לא הוגדרה בשרת (חסר GITHUB_ADMIN_TOKEN).', github_error: 'שגיאה בשמירה ל-GitHub. נסו שוב.',
     payload_too_large: 'הבקשה גדולה מדי.', storage_error: 'שגיאה בגישה לאחסון ההזמנות.', storage_not_configured: 'אחסון ההזמנות לא הוגדר.', order_not_found: 'ההזמנה לא נמצאה.',
+    invalid_body: 'יש לכתוב הודעה.', body_too_long: 'ההודעה ארוכה מדי (עד 5000 תווים).', invalid_name: 'יש להזין שם.', invalid_email: 'כתובת דוא״ל לא תקינה.', invalid_subject: 'יש להזין נושא.',
+    invalid_thread: 'השיחה לא תקינה.', thread_not_found: 'השיחה לא נמצאה.', send_failed: 'שליחת המייל נכשלה, ההודעה לא נשלחה. נסו שוב.',
   };
   const errText = (e) => ERR[e] || 'אירעה שגיאה. נסו שוב.';
 
@@ -38,7 +40,7 @@
 
   // ---------- auth ----------
   function showLogin() { $('app').hidden = true; $('logout').hidden = true; $('login').hidden = false; $('pw').focus(); }
-  function showApp() { $('login').hidden = true; $('app').hidden = false; $('logout').hidden = false; loadBooks(); loadOrders(); }
+  function showApp() { $('login').hidden = true; $('app').hidden = false; $('logout').hidden = false; loadBooks(); loadOrders(); loadMessages(); }
   $('loginForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const msg = $('loginMsg'); msg.hidden = true;
@@ -50,10 +52,11 @@
 
   // ---------- tabs ----------
   function tab(name) {
-    for (const t of ['books', 'orders']) { $('tab-' + t).setAttribute('aria-selected', String(t === name)); $('panel-' + t).hidden = t !== name; }
+    for (const t of ['books', 'orders', 'messages']) { $('tab-' + t).setAttribute('aria-selected', String(t === name)); $('panel-' + t).hidden = t !== name; }
   }
   $('tab-books').addEventListener('click', () => tab('books'));
   $('tab-orders').addEventListener('click', () => tab('orders'));
+  $('tab-messages').addEventListener('click', () => { tab('messages'); loadMessages(); });
 
   // ---------- books ----------
   let BOOKS = [], CATS = CFG.categories, GH = false;
@@ -252,7 +255,11 @@
         c.notes ? h('p', { text: 'הערות הלקוח: ' + c.notes }) : null,
         h('p', { class: 'muted', text: `מקור: ${SOURCE[o.source] || o.source || ''}` }),
         ref.length ? h('p', { class: 'muted ltr', text: ref.join(' · ') }) : null),
-      h('div', {}, h('h3', { text: 'הערות פנימיות' }), notes, save, ' ', note))));
+      h('div', {}, h('h3', { text: 'הערות פנימיות' }), notes, save, ' ', note,
+        h('p', {}, h('button', { class: 'btn btn--ghost', type: 'button', text: 'שלח הודעה ללקוח', onclick: () => {
+          tab('messages'); loadMessages();
+          openNewMsg({ name: c.name || '', email: c.email || '', subject: `בנוגע להזמנה ${o.orderNumber}`, orderId: o.orderNumber });
+        } }))))));
   }
 
   function renderOrders() {
@@ -278,6 +285,143 @@
       if (isOpen) tb.append(detailRow(o));
     }
   }
+
+  // ---------- messages (inbox) ----------
+  const TSTATUS = { open: 'פתוח', resolved: 'טופל', archived: 'ארכיון' };
+  let THREADS = [], msgFilter = 'all', selectedId = null, msgConfigured = true;
+  const drafts = {};
+  const inbox = $('inbox');
+  const lastMsg = (t) => (t.messages || [])[(t.messages || []).length - 1] || {};
+  const snippet = (t) => (t.subject || lastMsg(t).body || '').replace(/\s+/g, ' ').slice(0, 90);
+
+  function updateBadge() {
+    const n = THREADS.filter((t) => t.unread && t.status !== 'archived').length;
+    const b = $('msgBadge'); b.textContent = String(n); b.hidden = n === 0;
+    b.setAttribute('aria-label', `${n} הודעות שלא נקראו`);
+  }
+  async function loadMessages() {
+    try {
+      const d = await api('/api/admin/messages/');
+      const b = $('msgBanner');
+      msgConfigured = d.configured;
+      if (!d.configured) { b.hidden = false; b.textContent = 'תיבת ההודעות עדיין לא הוגדרה. כדי לקבל כאן פניות מהאתר יש לחבר Vercel Blob פרטי לפרויקט (ראו ADMIN_SETUP.md). בינתיים הפניות ממשיכות להגיע למייל כרגיל.'; $('msgBody').hidden = true; return; }
+      b.hidden = true; $('msgBody').hidden = false;
+      THREADS = d.threads; renderMessages();
+    } catch (e) { $('msgBanner').hidden = false; $('msgBanner').textContent = errText(e.code); }
+  }
+
+  const mpills = $('msgPills');
+  const MFILTERS = [['all', 'הכל'], ['unread', 'לא נקראו'], ['open', 'פתוחות'], ['resolved', 'טופלו'], ['archived', 'ארכיון']];
+  for (const [k, label] of MFILTERS) mpills.append(h('button', { class: 'pill', type: 'button', 'data-s': k, 'aria-pressed': String(k === 'all'), text: label, onclick: () => { msgFilter = k; renderMessages(); } }));
+  $('msgSearch').addEventListener('input', renderMessages);
+
+  const threadMatches = (t) => {
+    if (msgFilter === 'all' && t.status === 'archived') return false;
+    if (msgFilter === 'unread' && !(t.unread && t.status !== 'archived')) return false;
+    if (['open', 'resolved', 'archived'].includes(msgFilter) && t.status !== msgFilter) return false;
+    const q = $('msgSearch').value.trim().toLowerCase();
+    return !q || [t.customerName, t.customerEmail, t.subject, ...(t.messages || []).map((m) => m.body)].join(' ').toLowerCase().includes(q);
+  };
+
+  function renderMessages() {
+    updateBadge();
+    for (const b of mpills.children) b.setAttribute('aria-pressed', String(b.dataset.s === msgFilter));
+    const list = THREADS.filter(threadMatches);
+    const ul = $('threadList'); ul.replaceChildren();
+    if (!list.length) ul.append(h('li', { class: 'muted empty', text: THREADS.length ? 'אין שיחות מתאימות.' : 'עדיין אין הודעות.' }));
+    for (const t of list) {
+      ul.append(h('li', {}, h('button', { type: 'button', class: 'thread' + (t.unread ? ' is-unread' : '') + (t.id === selectedId ? ' is-sel' : ''), 'aria-current': t.id === selectedId ? 'true' : false, onclick: () => selectThread(t.id) },
+        h('span', { class: 'thread__top' },
+          h('span', { class: 'thread__name' }, t.unread ? h('span', { class: 'dot', role: 'img', 'aria-label': 'לא נקרא' }) : null, h('span', { text: t.customerName || t.customerEmail })),
+          h('bdi', { class: 'thread__date', dir: 'ltr', text: fmtDate(t.updatedAt) })),
+        h('span', { class: 'thread__mail', dir: 'ltr', text: t.customerEmail }),
+        h('span', { class: 'thread__snip' }, h('span', { class: 'thread__snipt', text: snippet(t) }), h('span', { class: 'st st--' + t.status, text: TSTATUS[t.status] || t.status })))));
+    }
+    renderDetail();
+  }
+
+  async function patchThread(t, patch) {
+    const d = await api('/api/admin/messages/', 'PATCH', { threadId: t.id, ...patch });
+    Object.assign(t, d.thread);
+    return d.thread;
+  }
+  function selectThread(id) {
+    selectedId = id; inbox.classList.add('show-detail');
+    const t = THREADS.find((x) => x.id === id);
+    renderMessages();
+    if (t && t.unread) { t.unread = false; renderMessages(); patchThread(t, { unread: false }).catch(() => { t.unread = true; renderMessages(); }); }
+  }
+
+  function bubble(m) {
+    return h('div', { class: 'bub bub--' + m.direction },
+      h('div', { class: 'bub__who' }, h('span', { text: m.senderName || '' }), h('bdi', { dir: 'ltr', text: fmtDate(m.sentAt) })),
+      h('div', { class: 'bub__body', text: m.body }));
+  }
+
+  function renderDetail() {
+    const box = $('inboxDetail');
+    const t = THREADS.find((x) => x.id === selectedId);
+    if (!t) { box.replaceChildren(h('p', { class: 'muted placeholder', text: 'בחרו שיחה מהרשימה.' })); inbox.classList.remove('show-detail'); return; }
+    const sel = h('select', { 'aria-label': 'סטטוס שיחה', onchange: async () => {
+      sel.disabled = true;
+      try { await patchThread(t, { status: sel.value }); renderMessages(); } catch (e) { sel.value = t.status; alert(errText(e.code)); sel.disabled = false; }
+    } }, Object.entries(TSTATUS).map(([k, v]) => h('option', { value: k, text: v })));
+    sel.value = t.status;
+    const tog = h('button', { class: 'btn btn--ghost', type: 'button', text: 'סמן כלא נקרא', onclick: async () => {
+      tog.disabled = true;
+      try { await patchThread(t, { unread: true }); renderMessages(); } catch (e) { alert(errText(e.code)); tog.disabled = false; }
+    } });
+    const ta = h('textarea', { rows: 4, maxlength: 5000, 'aria-label': 'תשובה ללקוח', placeholder: 'כתבו תשובה…', oninput: () => { drafts[t.id] = ta.value; } });
+    ta.value = drafts[t.id] || '';
+    const note = h('p', { class: 'msg msg--err', role: 'alert', hidden: true });
+    const send = h('button', { class: 'btn', type: 'button', text: 'שלח תשובה במייל', onclick: async () => {
+      note.hidden = true;
+      if (!ta.value.trim()) { note.textContent = errText('invalid_body'); note.hidden = false; return; }
+      send.disabled = true; send.textContent = 'שולח…';
+      try { const d = await api('/api/admin/messages/', 'POST', { action: 'reply', threadId: t.id, body: ta.value }); Object.assign(t, d.thread); delete drafts[t.id]; renderMessages(); }
+      catch (e) { note.textContent = errText(e.code); note.hidden = false; send.disabled = false; send.textContent = 'שלח תשובה במייל'; }
+    } });
+    const log = h('div', { class: 'bubbles' }, (t.messages || []).map(bubble));
+    box.replaceChildren(
+      h('div', { class: 'dhead' },
+        h('button', { class: 'btn btn--ghost back', type: 'button', text: 'חזרה לרשימה', onclick: () => { inbox.classList.remove('show-detail'); } }),
+        h('div', { class: 'dhead__who' }, h('h2', { text: t.customerName || '' }),
+          h('p', { class: 'ltr dmail' }, h('a', { href: 'mailto:' + encodeURIComponent(t.customerEmail || ''), text: t.customerEmail || '' })),
+          t.customerPhone ? h('p', { class: 'ltr dmail', text: t.customerPhone }) : null,
+          h('p', { class: 'muted' }, t.subject || '', t.orderId && !String(t.subject || '').includes(t.orderId) ? [' · הזמנה ', h('bdi', { dir: 'ltr', text: t.orderId })] : null)),
+        h('div', { class: 'dhead__act' }, sel, tog)),
+      log,
+      h('div', { class: 'composer' }, ta, note, h('div', { class: 'composer__foot' }, send,
+        h('small', { class: 'muted' }, 'התשובה נשלחת ממייל תלתן. תשובות הלקוח יגיעו אל ', h('bdi', { dir: 'ltr', text: 'Tiltanbooks@gmail.com' }), '.'))));
+    log.scrollTop = log.scrollHeight;
+  }
+
+  // new message drawer
+  const mform = $('msgForm');
+  const mmsg = $('msgFormMsg');
+  const setMMsg = (text) => { mmsg.textContent = text || ''; mmsg.hidden = !text; };
+  let mOrderId = '', mFocus = null;
+  function openNewMsg(pre = {}) {
+    mFocus = document.activeElement; mOrderId = pre.orderId || ''; setMMsg('');
+    $('m_name').value = pre.name || ''; $('m_email').value = pre.email || ''; $('m_subject').value = pre.subject || ''; $('m_body').value = '';
+    $('scrim').hidden = false; $('msgDrawer').hidden = false; (pre.name ? $('m_body') : $('m_name')).focus();
+  }
+  function closeNewMsg() { $('msgDrawer').hidden = true; $('scrim').hidden = $('drawer').hidden; if (mFocus && mFocus.focus) mFocus.focus(); }
+  $('newMsg').addEventListener('click', () => openNewMsg());
+  $('msgDrawerClose').addEventListener('click', closeNewMsg);
+  $('scrim').addEventListener('click', () => { if (!$('msgDrawer').hidden) closeNewMsg(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('msgDrawer').hidden) closeNewMsg(); });
+  mform.addEventListener('submit', async (e) => {
+    e.preventDefault(); setMMsg('');
+    const body = { action: 'new', customerName: $('m_name').value.trim(), customerEmail: $('m_email').value.trim(), subject: $('m_subject').value.trim(), body: $('m_body').value, ...(mOrderId ? { orderId: mOrderId } : {}) };
+    const btn = $('msgSend'); btn.disabled = true; btn.textContent = 'שולח…';
+    try {
+      const d = await api('/api/admin/messages/', 'POST', body);
+      THREADS.unshift(d.thread); selectedId = d.thread.id; msgFilter = 'all'; $('msgSearch').value = '';
+      closeNewMsg(); inbox.classList.add('show-detail'); renderMessages();
+    } catch (err) { setMMsg(errText(err.code)); }
+    finally { btn.disabled = false; btn.textContent = 'שליחה'; }
+  });
 
   // CSV export of the currently filtered list (UTF-8 BOM so Excel reads Hebrew).
   const cell = (v) => {

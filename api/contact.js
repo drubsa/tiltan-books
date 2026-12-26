@@ -1,4 +1,5 @@
 import { readJson, send } from './_lib/http.js';
+import { bindRequest, recordContactSafe } from './_lib/messages-store.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // Single-line fields: strip control chars (incl. CR/LF) and collapse whitespace. Message keeps newlines.
@@ -32,6 +33,7 @@ const plain = (c) => [
 ].join('\n');
 
 export default async function handler(req, res) {
+  bindRequest(req);
   const body = await readJson(req, res);
   if (!body) return;
   if (body.website) return send(res, 200, { ok: true }); // honeypot
@@ -53,5 +55,7 @@ export default async function handler(req, res) {
     console.log(`[contact] email error: ${e?.message}`);
     return send(res, 502, { ok: false, error: 'send_failed' });
   }
+  // Inbox copy for /admin (never throws, ~4s cap, skipped silently when storage is not configured).
+  await recordContactSafe(v);
   return send(res, 200, { ok: true });
 }
