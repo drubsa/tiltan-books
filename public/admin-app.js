@@ -186,8 +186,9 @@
   const PAYST = { paid: 'שולם', pending: 'ממתין לתשלום' };
   const SOURCE = { paypal: 'אתר (PayPal)', manual: 'אתר (הזמנה ידנית)', admin: 'הוזמן בטלפון / ניהול' };
   let ORDERS = [], statusFilter = '', open = new Set();
-  const dtf = new Intl.DateTimeFormat('he-IL', { dateStyle: 'short', timeStyle: 'short' });
-  const fmtDate = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : dtf.format(d); };
+  const dtf = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jerusalem', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  // DD.MM.YYYY HH:MM (Israel time); shown inside dir=ltr so it doesn't scramble in the RTL page
+  const fmtDate = (iso) => { const d = new Date(iso); if (isNaN(d)) return ''; const p = {}; dtf.formatToParts(d).forEach((x) => { p[x.type] = x.value; }); return `${p.day}.${p.month}.${p.year} ${p.hour}:${p.minute}`; };
   const itemsSummary = (o) => (o.items || []).map((i) => `${i.title}${i.qty > 1 ? ` ×${i.qty}` : ''}`).join(', ');
 
   async function loadOrders() {
@@ -265,7 +266,7 @@
       const isOpen = open.has(o.orderNumber);
       const row = h('tr', { class: 'o', tabindex: 0, 'aria-expanded': String(isOpen), onclick: () => { open.has(o.orderNumber) ? open.delete(o.orderNumber) : open.add(o.orderNumber); renderOrders(); },
         onkeydown: (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === row) { e.preventDefault(); row.click(); } } },
-        h('td', { 'data-l': 'תאריך', class: 'date' }, h('span', { class: 'chev', 'aria-hidden': 'true', text: '◀' }), fmtDate(o.createdAt)),
+        h('td', { 'data-l': 'תאריך', class: 'date' }, h('span', { class: 'chev', 'aria-hidden': 'true', text: '◀' }), h('bdi', { dir: 'ltr', text: fmtDate(o.createdAt) })),
         h('td', { 'data-l': 'מס׳ הזמנה', class: 'num', text: o.orderNumber }),
         h('td', { 'data-l': 'לקוח', text: c.name || '' }),
         h('td', { 'data-l': 'טלפון', class: 'phone', dir: 'ltr', text: c.phone || '' }),
